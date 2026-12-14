@@ -1,0 +1,84 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/mooncrdt/state"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/mooncrdt/spec",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct GCounter {
+  slots : Map[String, UInt64]
+}
+pub fn GCounter::inc(Self, @spec.ReplicaId, delta? : UInt64) -> Unit
+pub fn GCounter::merge(Self, Self) -> Self
+pub fn GCounter::new() -> Self
+pub fn GCounter::value(Self) -> UInt64
+pub impl @spec.Crdt for GCounter
+
+#derive(Eq, @debug.Debug)
+pub struct LwwRegister[T] {
+  value : T
+  hlc : @spec.Hlc
+}
+pub fn[T] LwwRegister::get(Self[T]) -> T
+pub fn[T] LwwRegister::merge(Self[T], Self[T]) -> Self[T]
+pub fn[T] LwwRegister::new(T, @spec.Hlc) -> Self[T]
+pub fn[T] LwwRegister::set(Self[T], T, @spec.Hlc) -> Self[T]
+pub impl[T] @spec.Crdt for LwwRegister[T]
+
+#derive(Eq, @debug.Debug)
+pub struct MvEntry[T] {
+  value : T
+  vv : @spec.VersionVector
+}
+
+#derive(Eq, @debug.Debug)
+pub struct MvRegister[T] {
+  entries : Array[MvEntry[T]]
+}
+pub fn[T : Eq] MvRegister::merge(Self[T], Self[T]) -> Self[T]
+pub fn[T] MvRegister::new() -> Self[T]
+pub fn[T] MvRegister::set(Self[T], T, @spec.ReplicaId) -> Self[T]
+pub fn[T] MvRegister::values(Self[T]) -> Array[T]
+
+#derive(@debug.Debug)
+pub struct OrSet[T] {
+  adds : Map[T, Array[OrTag]]
+  tombstones : Map[OrTag, Bool]
+  mut next_seq : UInt64
+}
+pub fn[T : Eq + Hash] OrSet::add(Self[T], @spec.ReplicaId, T) -> Unit
+pub fn[T : Eq + Hash] OrSet::contains(Self[T], T) -> Bool
+pub fn[T : Eq + Hash] OrSet::elements(Self[T]) -> Array[T]
+pub fn[T : Eq + Hash] OrSet::merge(Self[T], Self[T]) -> Self[T]
+pub fn[T : Eq + Hash] OrSet::new() -> Self[T]
+pub fn[T : Eq + Hash] OrSet::remove(Self[T], T) -> Unit
+pub impl[T : Eq + Hash] @spec.Crdt for OrSet[T]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub struct OrTag {
+  replica : String
+  seq : UInt64
+}
+
+#derive(Eq, @debug.Debug)
+pub struct PNCounter {
+  pos : GCounter
+  neg : GCounter
+}
+pub fn PNCounter::dec(Self, @spec.ReplicaId, delta? : UInt64) -> Unit
+pub fn PNCounter::inc(Self, @spec.ReplicaId, delta? : UInt64) -> Unit
+pub fn PNCounter::merge(Self, Self) -> Self
+pub fn PNCounter::new() -> Self
+pub fn PNCounter::value(Self) -> Int64
+pub impl @spec.Crdt for PNCounter
+
+// Type aliases
+
+// Traits

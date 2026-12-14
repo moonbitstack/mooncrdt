@@ -1,0 +1,56 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/mooncrdt/spec"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, @debug.Debug)
+pub struct Hlc {
+  wall_ms : UInt64
+  logical : UInt32
+  replica : ReplicaId
+}
+pub fn Hlc::new(ReplicaId, wall_ms? : UInt64, logical? : UInt32) -> Self
+pub fn Hlc::receive(Self, Self, UInt64) -> Self
+pub fn Hlc::tick(Self, UInt64) -> Self
+
+#derive(Eq, @debug.Debug)
+pub struct LamportClock {
+  mut time : UInt64
+}
+pub fn LamportClock::new(initial? : UInt64) -> Self
+pub fn LamportClock::now(Self) -> UInt64
+pub fn LamportClock::observe(Self, UInt64) -> UInt64
+pub fn LamportClock::tick(Self) -> UInt64
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub struct ReplicaId {
+  id : String
+}
+pub fn ReplicaId::as_str(Self) -> String
+pub fn ReplicaId::new(String) -> Self
+
+#derive(Eq, @debug.Debug)
+pub struct VersionVector {
+  entries : Map[String, UInt64]
+}
+pub fn VersionVector::dominates(Self, Self) -> Bool
+pub fn VersionVector::get(Self, ReplicaId) -> UInt64
+pub fn VersionVector::increment(Self, ReplicaId) -> UInt64
+pub fn VersionVector::merge(Self, Self) -> Self
+pub fn VersionVector::new() -> Self
+pub fn VersionVector::set(Self, ReplicaId, UInt64) -> Unit
+pub fn VersionVector::to_entries(Self) -> Array[(String, UInt64)]
+
+// Type aliases
+
+// Traits
+pub(open) trait Crdt {
+  fn merge(Self, Self) -> Self
+}

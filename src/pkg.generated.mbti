@@ -1,0 +1,30 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/mooncrdt"
+
+import {
+  "moonbitstack/mooncrdt/doc",
+  "moonbitstack/mooncrdt/spec",
+  "moonbitstack/mooncrdt/state",
+  "moonbitstack/mooncrdt/text",
+}
+
+// Values
+pub fn doc(String) -> @doc.DocCrdt
+
+pub fn gcounter() -> @state.GCounter
+
+pub fn[T : Eq + Hash] orset() -> @state.OrSet[T]
+
+pub fn pncounter() -> @state.PNCounter
+
+pub fn replica(String) -> @spec.ReplicaId
+
+pub fn text(String) -> @text.YataText
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

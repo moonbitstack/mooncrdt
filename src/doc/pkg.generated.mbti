@@ -1,0 +1,56 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/mooncrdt/doc"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/mooncrdt/spec",
+}
+
+// Values
+pub fn decode_delta(BytesView) -> Array[DocOp] raise DocDecodeError
+
+pub fn encode_delta(Array[DocOp]) -> Bytes
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub suberror DocDecodeError {
+  MalformedDelta(String)
+}
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct DocCrdt {
+  replica : @spec.ReplicaId
+  mut hlc : @spec.Hlc
+  vv : @spec.VersionVector
+  fields : Map[String, (DocValue?, @spec.Hlc)]
+  ops : Array[DocOp]
+}
+pub fn DocCrdt::apply_delta(Self, Array[DocOp]) -> Unit
+pub fn DocCrdt::delete(Self, String, now_ms? : UInt64) -> Unit
+pub fn DocCrdt::delta_since(Self, @spec.VersionVector) -> Array[DocOp]
+pub fn DocCrdt::get(Self, String) -> DocValue?
+pub fn DocCrdt::merge(Self, Self) -> Unit
+pub fn DocCrdt::new(@spec.ReplicaId) -> Self
+pub fn DocCrdt::put(Self, String, DocValue, now_ms? : UInt64) -> Unit
+pub fn DocCrdt::state_vector(Self) -> @spec.VersionVector
+
+#derive(Eq, @debug.Debug)
+pub struct DocOp {
+  key : String
+  value : DocValue?
+  hlc : @spec.Hlc
+  seq : UInt64
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DocValue {
+  Null
+  Bool(Bool)
+  Int(Int64)
+  Str(String)
+}
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,6 @@
+import {
+  "moonbitstack/mooncrdt",
+  "moonbitstack/mooncrdt/doc",
+}
+
+pkgtype(kind: "executable")

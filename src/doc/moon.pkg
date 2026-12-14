@@ -1,0 +1,5 @@
+import {
+  "moonbitstack/mooncrdt/spec",
+  "moonbitstack/moonvar/leb128",
+  "moonbitlang/core/encoding/utf8",
+}

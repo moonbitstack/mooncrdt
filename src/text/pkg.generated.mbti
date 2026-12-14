@@ -1,0 +1,47 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/mooncrdt/text"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/mooncrdt/spec",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub struct ItemId {
+  replica : @spec.ReplicaId
+  seq : UInt64
+}
+
+#derive(Eq, @debug.Debug)
+pub struct YataItem {
+  id : ItemId
+  origin_left : ItemId?
+  origin_right : ItemId?
+  text : String
+  mut deleted : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub struct YataText {
+  replica : @spec.ReplicaId
+  vv : @spec.VersionVector
+  items : Array[YataItem]
+}
+pub fn YataText::apply_delta(Self, Array[YataItem]) -> Unit
+pub fn YataText::delete(Self, Int32, Int32) -> Unit
+pub fn YataText::delta_since(Self, @spec.VersionVector) -> Array[YataItem]
+pub fn YataText::insert(Self, Int32, String) -> Unit
+pub fn YataText::integrate(Self, YataItem) -> Unit
+pub fn YataText::merge(Self, Self) -> Unit
+pub fn YataText::new(@spec.ReplicaId) -> Self
+pub fn YataText::state_vector(Self) -> @spec.VersionVector
+pub fn YataText::to_string(Self) -> String
+
+// Type aliases
+
+// Traits

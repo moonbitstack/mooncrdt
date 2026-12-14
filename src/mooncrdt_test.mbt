@@ -1,0 +1,56 @@
+///|
+test "gcounter, pncounter, orset and doc delta sync" {
+  let a = @mooncrdt.replica("a")
+  let b = @mooncrdt.replica("b")
+  let c1 = @mooncrdt.gcounter()
+  let c2 = @mooncrdt.gcounter()
+  c1.inc(a, delta=2UL)
+  c1.inc(b, delta=1UL)
+  c2.inc(a, delta=1UL)
+  c2.inc(b, delta=3UL)
+  let merged = c1.merge(c2)
+  assert_eq(merged, c2.merge(c1))
+  assert_eq(merged.value(), 5UL)
+
+  let pn = @mooncrdt.pncounter()
+  pn.inc(a, delta=10UL)
+  pn.dec(b, delta=4UL)
+  assert_eq(pn.value(), 6L)
+
+  let s1 : @state.OrSet[String] = @mooncrdt.orset()
+  let s2 : @state.OrSet[String] = @mooncrdt.orset()
+  s1.add(a, "x")
+  s1.remove("x")
+  s2.add(b, "x")
+  let sm = s1.merge(s2)
+  assert_true(sm.contains("x"))
+  s1.add(a, "y")
+  let s3 = s2.merge(s1)
+  s1.remove("y")
+  assert_false(s1.merge(s3).contains("y"))
+
+  let d1 = @mooncrdt.doc("a")
+  let d2 = @mooncrdt.doc("b")
+  d1.put("title", @doc.DocValue::Str("Spec"), now_ms=10UL)
+  d2.put("count", @doc.DocValue::Int(42L), now_ms=12UL)
+  let wire = @doc.encode_delta(d1.delta_since(d2.state_vector()))
+  d2.apply_delta(@doc.decode_delta(wire[:]))
+  assert_eq(d2.get("title"), Some(@doc.DocValue::Str("Spec")))
+  assert_eq(d2.get("count"), Some(@doc.DocValue::Int(42L)))
+}
+
+///|
+test "yata collaborative text convergence" {
+  let t1 = @mooncrdt.text("alice")
+  let t2 = @mooncrdt.text("carol")
+  t1.insert(0, "Hi")
+  t2.apply_delta(t1.delta_since(t2.state_vector()))
+  t1.insert(2, "!")
+  t2.insert(2, "?")
+  let d12 = t1.delta_since(t2.state_vector())
+  let d21 = t2.delta_since(t1.state_vector())
+  t2.apply_delta(d12)
+  t1.apply_delta(d21)
+  assert_eq(t1.to_string(), t2.to_string())
+  assert_eq(t1.to_string(), "Hi!?")
+}
