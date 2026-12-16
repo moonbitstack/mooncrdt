@@ -21,3 +21,8 @@ test "readme_quick_start" {
   assert_eq(t2.to_string(), "Hi")
 }
 ```
+
+## Conformance
+
+- Strong eventual consistency (commutativity, associativity, idempotence) proved in `src/laws` (`moon prove src/laws`) and checked against `scripts/verify_crdt_ref.py`.
+- All 4 targets (`wasm`, `wasm-gc`, `js`, `native`) tested on CI.
