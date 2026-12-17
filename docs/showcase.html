@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-pref="system" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Showcase — mooncrdt</title>
+  <meta name="description" content="Dual-replica CRDT lab: edit counters, registers, observed-remove sets, documents, and collaborative text in two replicas, cut the link, reorder deltas, and watch convergence.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 38C16 12 34 10 44 26c6 10 12 10 12 6' fill='none' stroke='%2314b8a6' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M8 26c8 26 26 28 36 12 6-10 12-10 12-6' fill='none' stroke='%23f59e0b' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <script>
+    (function () {
+      try {
+        var p = sessionStorage.getItem("mooncrdt-theme") || "system";
+        var t = p;
+        if (p === "system") {
+          t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        } else if (p === "scheduled") {
+          var z = sessionStorage.getItem("mooncrdt-tz") || Intl.DateTimeFormat().resolvedOptions().timeZone;
+          var h = parseInt(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone: z }).format(new Date()), 10);
+          t = h >= 7 && h < 19 ? "light" : "dark";
+        }
+        document.documentElement.setAttribute("data-theme-pref", p);
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="mooncrdt home">
+        <img src="assets/logo.svg" alt="" width="56" height="32">
+        <span class="brand-word">
+          <b>mooncrdt</b>
+          <span>join-semilattice crdt</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a class="node-link" href="index.html"><span class="diamond" aria-hidden="true"></span>Home</a>
+        <a class="node-link" href="guide.html"><span class="diamond" aria-hidden="true"></span>Guide</a>
+        <a class="node-link" href="api.html"><span class="diamond" aria-hidden="true"></span>API</a>
+        <a class="node-link" href="showcase.html" aria-current="page"><span class="diamond" aria-hidden="true"></span>Showcase</a>
+        <a class="node-link repo" href="https://github.com/moonbitstack/mooncrdt" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+      </nav>
+      <div class="theme-bar" role="group" aria-label="Color theme">
+        <button class="theme-btn" type="button" data-theme-choice="system" aria-pressed="true" title="Follow system theme" aria-label="Follow system theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button class="theme-btn" type="button" data-theme-choice="light" aria-pressed="false" title="Light theme" aria-label="Light theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="theme-btn" type="button" data-theme-choice="dark" aria-pressed="false" title="Dark theme" aria-label="Dark theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5z"/></svg>
+        </button>
+        <button class="theme-btn" type="button" data-theme-choice="scheduled" aria-pressed="false" title="Light 07:00–19:00, dark otherwise" aria-label="Scheduled theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>
+        </button>
+      </div>
+      <label class="tz-field" for="tzInput">
+        <span>Zone</span>
+        <input id="tzInput" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="UTC" aria-label="IANA time zone">
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap" style="padding-top:clamp(2.2rem,5vw,4rem)">
+      <p class="eyebrow">Interactive lab</p>
+      <h1 class="display" style="font-size:clamp(2.3rem,5vw,4rem);margin:.65rem 0 1rem">The lattice, live in your tab.</h1>
+      <p class="lede" style="margin-bottom:1.8rem">This page imports the real library compiled to JavaScript as an ES module. Edit either replica, cut the link to work offline, reorder delivery, and sync: every displayed value, state vector, and wire byte is produced by the compiled CRDT code.</p>
+      <div class="engine-warn" id="engineWarn">The compiled engine (<code>docs/engine/mooncrdt.js</code>) did not load. Build it with <code>moon build --target js ./src/examples/browser</code>, copy the emitted JS to <code>docs/engine/mooncrdt.js</code>, and serve <code>docs/</code> over HTTP.</div>
+    </div>
+
+    <div class="wrap" style="padding-bottom:clamp(2rem,4vw,3rem)">
+      <div class="channel-rail" role="tablist" aria-label="CRDT channels" id="channelRail">
+        <button class="channel-btn" type="button" role="tab" aria-selected="true" data-channel="counter"><span class="idx">01</span>Counter</button>
+        <button class="channel-btn" type="button" role="tab" aria-selected="false" data-channel="register"><span class="idx">02</span>Register</button>
+        <button class="channel-btn" type="button" role="tab" aria-selected="false" data-channel="orset"><span class="idx">03</span>OR-Set</button>
+        <button class="channel-btn" type="button" role="tab" aria-selected="false" data-channel="doc"><span class="idx">04</span>Document</button>
+        <button class="channel-btn" type="button" role="tab" aria-selected="false" data-channel="text"><span class="idx">05</span>Text</button>
+      </div>
+      <p class="channel-desc" id="channelDesc">Two positive-negative counters. Increment or decrement either replica locally, then join; slots merge by maximum per replica.</p>
+
+      <div class="lab-grid">
+        <section class="plate a replica" aria-labelledby="replicaATitle">
+          <div class="plate-kicker"><span><span class="num">A</span> / replica</span><span class="mono">id: a</span></div>
+          <h3 id="replicaATitle" style="font-size:1rem;margin-bottom:.2rem">Replica A</h3>
+          <div class="replica-body" id="bodyA"></div>
+        </section>
+
+        <section class="spine" aria-label="Link and sync controls">
+          <h3>Link</h3>
+          <div class="spine-status">
+            <span class="status-pill ok" id="labStatus"><i aria-hidden="true"></i><span>ready</span></span>
+            <span class="mono" id="syncNote" style="font-size:.6rem;color:var(--muted);line-height:1.5">Local edits stay on each side until sync.</span>
+          </div>
+          <div class="spine-actions">
+            <button class="btn small" type="button" id="syncBtn">Sync now</button>
+            <button class="btn small ghost" type="button" id="linkBtn">Cut link</button>
+            <button class="btn small ghost" type="button" id="resetBtn">Reset channel</button>
+          </div>
+          <label class="toggle" for="reverseOrder">
+            <input id="reverseOrder" type="checkbox">
+            <span class="track" aria-hidden="true"></span>
+            <span>Reverse packet order</span>
+          </label>
+          <p class="mono" style="font-size:.58rem;color:var(--muted);line-height:1.55;margin:0">Cut the link, edit both sides, then reconnect to exchange all missed deltas in one state-vector step. With a reversed order, the second direction is delivered first.</p>
+        </section>
+
+        <section class="plate b replica" aria-labelledby="replicaBTitle">
+          <div class="plate-kicker"><span><span class="num">B</span> / replica</span><span class="mono">id: b</span></div>
+          <h3 id="replicaBTitle" style="font-size:1rem;margin-bottom:.2rem">Replica B</h3>
+          <div class="replica-body" id="bodyB"></div>
+        </section>
+      </div>
+
+      <div class="telemetry">
+        <section class="plate" aria-labelledby="vectorsTitle">
+          <h3 id="vectorsTitle">State vectors</h3>
+          <dl>
+            <dt>Replica A</dt>
+            <dd id="vecA">—</dd>
+            <dt>Replica B</dt>
+            <dd id="vecB">—</dd>
+            <dt>Convergence</dt>
+            <dd id="convergeText">—</dd>
+          </dl>
+        </section>
+        <section class="plate" aria-labelledby="wireTitle">
+          <h3 id="wireTitle">Delta payload</h3>
+          <div class="hex-box" id="wireBox">No sync yet — edit either replica, then sync.</div>
+        </section>
+      </div>
+
+      <div class="note" style="margin-top:1rem">Replica A and Replica B are two separate instances of each CRDT in the compiled module. The Document channel encodes real LEB128 deltas with <code>encode_delta</code> and applies them through <code>decode_delta</code>; the Text channel transfers real <code>delta_since</code> item lists. State-vector deltas are computed before delivery, so reversing the packet order does not change the converged state.</div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span>mooncrdt · join-semilattice CRDTs for MoonBit · Apache-2.0</span>
+        <span>Pure in-memory core. State-vector deltas. Four compiled targets.</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="guide.html">Guide</a>
+        <a href="api.html">API</a>
+        <a href="showcase.html">Showcase</a>
+        <a href="https://github.com/moonbitstack/mooncrdt" rel="noopener">github.com/moonbitstack/mooncrdt</a>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/site.js" defer></script>
+  <script type="module" src="assets/showcase.js"></script>
+</body>
+</html>

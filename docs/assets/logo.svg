@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 96" role="img" aria-labelledby="logoTitle logoDesc">
+  <title id="logoTitle">mooncrdt</title>
+  <desc id="logoDesc">Two flowing strands, one teal and one amber, cross and converge into a single joined tip.</desc>
+  <defs>
+    <linearGradient id="strandA" x1="18" y1="58" x2="150" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0f766e"/>
+      <stop offset=".55" stop-color="#14b8a6"/>
+      <stop offset="1" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <linearGradient id="strandB" x1="18" y1="38" x2="150" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b45309"/>
+      <stop offset=".55" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+    <radialGradient id="lensTint" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#14b8a6" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#14b8a6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M18 58 C40 14 80 10 104 40 C118 58 134 56 150 48" fill="none" stroke="url(#strandA)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M18 38 C40 82 80 86 104 56 C118 38 134 40 150 48" fill="none" stroke="url(#strandB)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M40 48 C58 34 78 30 94 40 C78 54 58 58 40 48 Z" fill="url(#lensTint)"/>
+</svg>

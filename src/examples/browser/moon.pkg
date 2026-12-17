@@ -1,0 +1,17 @@
+// Browser glue for the documentation showcase. The package is compiled to an
+// ES module by the docs workflow; every function below calls the real shipped
+// library so the page runs the CRDTs themselves rather than a JavaScript copy.
+import {
+  "moonbitstack/mooncrdt/spec",
+  "moonbitstack/mooncrdt/state",
+  "moonbitstack/mooncrdt/doc",
+  "moonbitstack/mooncrdt/text",
+}
+
+supported_targets = "+js"
+
+options(
+  link: { "js": { "format": "esm" } },
+)
+
+pkgtype(kind: "foreign_library")
