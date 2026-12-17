@@ -10,12 +10,25 @@ license = "Apache-2.0"
 
 keywords = [
   "crdt",
+  "semilattice",
   "distributed",
   "local-first",
+  "offline-first",
+  "collaborative-editing",
+  "state-vector",
+  "version-vector",
+  "delta-sync",
+  "leb128",
+  "hlc",
+  "gcounter",
+  "pncounter",
+  "lww-register",
+  "or-set",
   "yata",
+  "json",
+  "text",
   "automerge",
   "yjs",
-  "hlc",
 ]
 
 description = "Join-semilattice CRDTs (GCounter, PNCounter, LWW/MV registers, OR-Set, Automerge-style DocCrdt, Yjs-style YATA text) with state-vector delta sync."
