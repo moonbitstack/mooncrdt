@@ -1,15 +1,18 @@
 ///|
+/// Grow-only counter with one monotonic slot per replica.
 #derive(Eq, Debug)
 pub struct GCounter {
   slots : Map[String, UInt64]
 }
 
 ///|
+/// Create an empty grow-only counter.
 pub fn GCounter::new() -> GCounter {
   { slots: Map([]), }
 }
 
 ///|
+/// Increase the local replica slot by `delta` (defaults to one).
 pub fn GCounter::inc(
   self : GCounter,
   replica : @spec.ReplicaId,
@@ -21,6 +24,7 @@ pub fn GCounter::inc(
 }
 
 ///|
+/// Return the sum of all replica slots.
 pub fn GCounter::value(self : GCounter) -> UInt64 {
   let mut total = 0UL
   for _, v in self.slots {
@@ -30,6 +34,7 @@ pub fn GCounter::value(self : GCounter) -> UInt64 {
 }
 
 ///|
+/// Join two counters slot by slot.
 pub fn GCounter::merge(self : GCounter, other : GCounter) -> GCounter {
   let out : Map[String, UInt64] = Map([])
   for k, v in self.slots {
@@ -50,6 +55,7 @@ pub impl @spec.Crdt for GCounter with fn merge(self, other) {
 }
 
 ///|
+/// Positive-negative counter built from two grow-only counters.
 #derive(Eq, Debug)
 pub struct PNCounter {
   pos : GCounter
@@ -57,11 +63,13 @@ pub struct PNCounter {
 }
 
 ///|
+/// Create an empty positive-negative counter.
 pub fn PNCounter::new() -> PNCounter {
   { pos: GCounter::new(), neg: GCounter::new(), }
 }
 
 ///|
+/// Increment the positive side for a replica.
 pub fn PNCounter::inc(
   self : PNCounter,
   replica : @spec.ReplicaId,
@@ -71,6 +79,7 @@ pub fn PNCounter::inc(
 }
 
 ///|
+/// Increment the negative side for a replica.
 pub fn PNCounter::dec(
   self : PNCounter,
   replica : @spec.ReplicaId,
@@ -80,12 +89,14 @@ pub fn PNCounter::dec(
 }
 
 ///|
+/// Return the positive total minus the negative total.
 pub fn PNCounter::value(self : PNCounter) -> Int64 {
   self.pos.value().reinterpret_as_int64() -
   self.neg.value().reinterpret_as_int64()
 }
 
 ///|
+/// Join both sides of two counters.
 pub fn PNCounter::merge(self : PNCounter, other : PNCounter) -> PNCounter {
   { pos: self.pos.merge(other.pos), neg: self.neg.merge(other.neg), }
 }
@@ -96,6 +107,7 @@ pub impl @spec.Crdt for PNCounter with fn merge(self, other) {
 }
 
 ///|
+/// Last-writer-wins register ordered by hybrid logical clock.
 #derive(Eq, Debug)
 pub struct LwwRegister[T] {
   value : T
@@ -103,11 +115,13 @@ pub struct LwwRegister[T] {
 }
 
 ///|
+/// Create a register holding `value` at clock `hlc`.
 pub fn[T] LwwRegister::new(value : T, hlc : @spec.Hlc) -> LwwRegister[T] {
   { value, hlc, }
 }
 
 ///|
+/// Replace the value only when `hlc` is strictly newer.
 pub fn[T] LwwRegister::set(
   self : LwwRegister[T],
   value : T,
@@ -121,11 +135,13 @@ pub fn[T] LwwRegister::set(
 }
 
 ///|
+/// Return the currently visible value.
 pub fn[T] LwwRegister::get(self : LwwRegister[T]) -> T {
   self.value
 }
 
 ///|
+/// Keep the value whose clock is newer.
 pub fn[T] LwwRegister::merge(
   self : LwwRegister[T],
   other : LwwRegister[T],
@@ -143,6 +159,7 @@ pub impl[T] @spec.Crdt for LwwRegister[T] with fn merge(self, other) {
 }
 
 ///|
+/// One concurrent value in a multi-value register.
 #derive(Eq, Debug)
 pub struct MvEntry[T] {
   value : T
@@ -150,17 +167,20 @@ pub struct MvEntry[T] {
 }
 
 ///|
+/// Multi-value register that preserves concurrent writes until overwritten.
 #derive(Eq, Debug)
 pub struct MvRegister[T] {
   entries : Array[MvEntry[T]]
 }
 
 ///|
+/// Create an empty multi-value register.
 pub fn[T] MvRegister::new() -> MvRegister[T] {
   { entries: [], }
 }
 
 ///|
+/// Write a new value that supersedes everything currently observed.
 pub fn[T] MvRegister::set(
   self : MvRegister[T],
   value : T,
@@ -177,11 +197,40 @@ pub fn[T] MvRegister::set(
 }
 
 ///|
+/// Return all concurrent values.
 pub fn[T] MvRegister::values(self : MvRegister[T]) -> Array[T] {
   self.entries.map(fn(e) { e.value })
 }
 
 ///|
+fn compare_version_vectors(
+  a : @spec.VersionVector,
+  b : @spec.VersionVector,
+) -> Int32 {
+  let left = a.to_entries()
+  let right = b.to_entries()
+  let n = if left.length() < right.length() {
+    left.length()
+  } else {
+    right.length()
+  }
+  for i = 0; i < n; i = i + 1 {
+    let c = left[i].0.compare(right[i].0)
+    if c != 0 {
+      return c
+    }
+    if left[i].1 < right[i].1 {
+      return -1
+    }
+    if left[i].1 > right[i].1 {
+      return 1
+    }
+  }
+  left.length().compare(right.length())
+}
+
+///|
+/// Join concurrent values and drop entries dominated by newer writes.
 pub fn[T : Eq] MvRegister::merge(
   self : MvRegister[T],
   other : MvRegister[T],
@@ -211,10 +260,14 @@ pub fn[T : Eq] MvRegister::merge(
       kept.push(cand)
     }
   }
+  // Merge must be commutative even when compared structurally: order surviving
+  // concurrent entries by their version vectors instead of merge arrival order.
+  kept.sort_by(fn(a, b) { compare_version_vectors(a.vv, b.vv) })
   { entries: kept, }
 }
 
 ///|
+/// Unique add tag pairing a replica id with a sequence number.
 #derive(Eq, Compare, Hash, Debug)
 pub struct OrTag {
   replica : String
@@ -222,6 +275,7 @@ pub struct OrTag {
 }
 
 ///|
+/// Observed-remove set with per-add tags and tombstones.
 #derive(Debug)
 pub struct OrSet[T] {
   adds : Map[T, Array[OrTag]]
@@ -230,11 +284,13 @@ pub struct OrSet[T] {
 }
 
 ///|
+/// Create an empty observed-remove set.
 pub fn[T : Eq + Hash] OrSet::new() -> OrSet[T] {
   { adds: Map([]), tombstones: Map([]), next_seq: 0UL, }
 }
 
 ///|
+/// Add an element under a fresh tag for the replica.
 pub fn[T : Eq + Hash] OrSet::add(
   self : OrSet[T],
   replica : @spec.ReplicaId,
@@ -248,6 +304,7 @@ pub fn[T : Eq + Hash] OrSet::add(
 }
 
 ///|
+/// Tombstone every add tag currently observed for the element.
 pub fn[T : Eq + Hash] OrSet::remove(self : OrSet[T], item : T) -> Unit {
   match self.adds.get(item) {
     Some(tags) =>
@@ -259,6 +316,7 @@ pub fn[T : Eq + Hash] OrSet::remove(self : OrSet[T], item : T) -> Unit {
 }
 
 ///|
+/// Return true when at least one live tag exists for the element.
 pub fn[T : Eq + Hash] OrSet::contains(self : OrSet[T], item : T) -> Bool {
   match self.adds.get(item) {
     Some(tags) => {
@@ -274,6 +332,7 @@ pub fn[T : Eq + Hash] OrSet::contains(self : OrSet[T], item : T) -> Bool {
 }
 
 ///|
+/// Return the live elements of the set.
 pub fn[T : Eq + Hash] OrSet::elements(self : OrSet[T]) -> Array[T] {
   let out : Array[T] = []
   for item, _ in self.adds {
@@ -285,6 +344,7 @@ pub fn[T : Eq + Hash] OrSet::elements(self : OrSet[T]) -> Array[T] {
 }
 
 ///|
+/// Join live adds and tombstones, keeping sequence counters ahead.
 pub fn[T : Eq + Hash] OrSet::merge(
   self : OrSet[T],
   other : OrSet[T],

@@ -1,4 +1,5 @@
 ///|
+/// JSON-compatible scalar stored in a document field.
 #derive(Eq, Debug)
 pub(all) enum DocValue {
   Null
@@ -8,6 +9,7 @@ pub(all) enum DocValue {
 }
 
 ///|
+/// One document operation with field key, optional value, clock and sequence.
 #derive(Eq, Debug)
 pub struct DocOp {
   key : String
@@ -17,12 +19,14 @@ pub struct DocOp {
 }
 
 ///|
+/// Errors raised when decoding a binary delta fails.
 #derive(Eq, Debug)
 pub suberror DocDecodeError {
   MalformedDelta(String)
 }
 
 ///|
+/// JSON-style document CRDT with LEB128 delta encoding.
 #derive(Eq, Debug)
 pub struct DocCrdt {
   replica : @spec.ReplicaId
@@ -33,6 +37,7 @@ pub struct DocCrdt {
 }
 
 ///|
+/// Create an empty document replica.
 pub fn DocCrdt::new(replica : @spec.ReplicaId) -> DocCrdt {
   {
     replica,
@@ -44,6 +49,7 @@ pub fn DocCrdt::new(replica : @spec.ReplicaId) -> DocCrdt {
 }
 
 ///|
+/// Write a field value observed at `now_ms`.
 pub fn DocCrdt::put(
   self : DocCrdt,
   key : String,
@@ -57,6 +63,7 @@ pub fn DocCrdt::put(
 }
 
 ///|
+/// Delete a field observed at `now_ms`.
 pub fn DocCrdt::delete(
   self : DocCrdt,
   key : String,
@@ -69,6 +76,7 @@ pub fn DocCrdt::delete(
 }
 
 ///|
+/// Read the visible value of a field, if present.
 pub fn DocCrdt::get(self : DocCrdt, key : String) -> DocValue? {
   match self.fields.get(key) {
     Some((v, _)) => v
@@ -93,6 +101,7 @@ fn DocCrdt::apply_op(self : DocCrdt, op : DocOp) -> Unit {
 }
 
 ///|
+/// Return operations not yet covered by `remote_vv`.
 pub fn DocCrdt::delta_since(
   self : DocCrdt,
   remote_vv : @spec.VersionVector,
@@ -107,6 +116,7 @@ pub fn DocCrdt::delta_since(
 }
 
 ///|
+/// Apply decoded operations locally.
 pub fn DocCrdt::apply_delta(self : DocCrdt, ops : Array[DocOp]) -> Unit {
   for op in ops {
     self.apply_op(op)
@@ -114,11 +124,13 @@ pub fn DocCrdt::apply_delta(self : DocCrdt, ops : Array[DocOp]) -> Unit {
 }
 
 ///|
+/// Apply all operations from another document.
 pub fn DocCrdt::merge(self : DocCrdt, other : DocCrdt) -> Unit {
   self.apply_delta(other.ops)
 }
 
 ///|
+/// Return the version vector of applied operations.
 pub fn DocCrdt::state_vector(self : DocCrdt) -> @spec.VersionVector {
   self.vv
 }
@@ -147,6 +159,7 @@ fn read_str(bs : BytesView, at : Int32) -> (String, Int32) raise DocDecodeError 
 }
 
 ///|
+/// Encode operations into the compact LEB128 wire format.
 pub fn encode_delta(ops : Array[DocOp]) -> Bytes {
   let buf = Buffer()
   @leb128.write(buf, ops.length().to_uint64())
@@ -177,6 +190,7 @@ pub fn encode_delta(ops : Array[DocOp]) -> Bytes {
 }
 
 ///|
+/// Decode a LEB128 wire delta into operations.
 pub fn decode_delta(bs : BytesView) -> Array[DocOp] raise DocDecodeError {
   let (count_u, used0) = @leb128.decode(bs, at=0) catch {
     _ => raise MalformedDelta("bad op count")
