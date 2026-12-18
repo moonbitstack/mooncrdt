@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>mooncrdt — join-semilattice CRDTs for MoonBit</title>
   <meta name="description" content="Counters, registers, observed-remove sets, JSON documents with LEB128 delta sync, and collaborative text with YATA integration and state vectors.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 38C16 12 34 10 44 26c6 10 12 10 12 6' fill='none' stroke='%2314b8a6' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M8 26c8 26 26 28 36 12 6-10 12-10 12-6' fill='none' stroke='%23f59e0b' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg transform='translate(0 16) scale(.3333)' fill='none' stroke-linecap='round'%3E%3Cpath d='M93 38 C80 18 52 12 30 27 C7 42 9 70 32 80 C56 90 83 73 93 55' stroke='%2314b8a6' stroke-width='12.5'/%3E%3Cpath d='M99 58 C112 78 140 84 162 69 C185 54 183 26 160 16 C136 6 109 23 99 41' stroke='%23f59e0b' stroke-width='12.5'/%3E%3C/g%3E%3Cpath fill-rule='evenodd' d='M32 24.7 L39.3 32 32 39.3 24.7 32Z M32 29 L35 32 32 35 29 32Z' fill='%23f59e0b'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
   <script>
     (function () {
@@ -30,11 +30,11 @@
     })();
   </script>
 </head>
-<body>
+<body class="page-home">
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html" aria-label="mooncrdt home">
-        <img src="assets/logo.svg" alt="" width="56" height="32">
+        <img src="assets/logo.svg" alt="" width="62" height="31">
         <span class="brand-word">
           <b>mooncrdt</b>
           <span>join-semilattice crdt</span>
@@ -72,16 +72,22 @@
   </header>
 
   <main>
-    <div class="wrap">
-      <section class="hero" aria-labelledby="heroTitle">
-        <div>
-          <p class="eyebrow">Semilattice CRDTs in MoonBit</p>
-          <h1 id="heroTitle">States that<br>
-always <span class="join-word">agree.</span></h1>
-          <p class="lede">Replicas edit offline, exchange only what the other side has not seen, and join into the same value under any delivery order. Counters, registers, sets, JSON documents, and collaborative text — one small MoonBit module, four targets.</p>
+    <section class="hero-shell" aria-labelledby="heroTitle">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-index"><span class="idx">01</span><span class="rule" aria-hidden="true"></span><span>Semilattice CRDTs / MoonBit</span></p>
+          <h1 id="heroTitle">
+            <span class="h1-line">States that</span>
+            <span class="h1-line">always <span class="join-word">agree.</span></span>
+          </h1>
+          <p class="lede">Replicas edit offline, exchange only what the other side has not seen, and join into one identical value under any delivery order. Counters, registers, sets, JSON documents, collaborative text, and the causal clocks beneath them.</p>
           <div class="hero-actions">
-            <a class="btn" href="guide.html">Read the guide</a>
-            <a class="btn ghost" href="showcase.html">Open the live lab</a>
+            <a class="btn primary" href="showcase.html">
+              <span>Open the live lab</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>
+            </a>
+            <a class="btn ghost" href="guide.html">Read the guide</a>
+            <a class="text-link" href="api.html">API reference <span aria-hidden="true">/</span></a>
           </div>
           <div class="hero-meta" aria-label="Highlights">
             <span><i aria-hidden="true"></i>State-vector deltas</span>
@@ -89,230 +95,536 @@ always <span class="join-word">agree.</span></h1>
             <span><i aria-hidden="true"></i>Pure in-memory core</span>
           </div>
         </div>
-        <div class="lattice-stage" aria-hidden="true">
-          <svg viewBox="0 0 600 480" role="presentation">
-            <defs>
-              <linearGradient id="joinFlow" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="var(--a)"/>
-                <stop offset="1" stop-color="var(--b)"/>
-              </linearGradient>
-            </defs>
-            <g>
-              <path class="lattice-sheet a" d="M20 48 C150 28 290 226 410 240"/>
-              <path class="lattice-sheet a" d="M20 78 C150 58 290 228 410 240"/>
-              <path class="lattice-sheet a" d="M20 108 C150 88 290 230 410 240"/>
-              <path class="lattice-sheet a" d="M20 138 C150 118 290 232 410 240"/>
-              <path class="lattice-sheet a" d="M20 168 C150 148 290 234 410 240"/>
-              <path class="lattice-sheet a" d="M20 198 C150 178 290 236 410 240"/>
-              <path class="lattice-sheet b" d="M20 282 C150 302 290 244 410 240"/>
-              <path class="lattice-sheet b" d="M20 312 C150 332 290 246 410 240"/>
-              <path class="lattice-sheet b" d="M20 342 C150 362 290 248 410 240"/>
-              <path class="lattice-sheet b" d="M20 372 C150 392 290 250 410 240"/>
-              <path class="lattice-sheet b" d="M20 402 C150 422 290 252 410 240"/>
-              <path class="lattice-sheet b" d="M20 432 C150 452 290 254 410 240"/>
-            </g>
-            <g>
-              <path class="lattice-flow a" d="M20 138 C150 118 290 232 410 240"/>
-              <path class="lattice-flow b" d="M20 342 C150 362 290 248 410 240"/>
-            </g>
-            <g>
-              <path d="M410 240 C468 240 510 240 580 240" fill="none" stroke="url(#joinFlow)" stroke-width="6" stroke-linecap="round"/>
-              <path d="M410 240 L438 226" fill="none" stroke="var(--ink)" stroke-width="1" opacity=".35"/>
-              <path d="M410 240 L438 254" fill="none" stroke="var(--ink)" stroke-width="1" opacity=".35"/>
-              <circle class="lattice-node a" cx="20" cy="48" r="4"/>
-              <circle class="lattice-node a" cx="20" cy="108" r="4"/>
-              <circle class="lattice-node a" cx="20" cy="168" r="4"/>
-              <circle class="lattice-node b" cx="20" cy="312" r="4"/>
-              <circle class="lattice-node b" cx="20" cy="372" r="4"/>
-              <circle class="lattice-node b" cx="20" cy="432" r="4"/>
-              <rect class="lattice-join" x="403" y="233" width="14" height="14" transform="rotate(45 410 240)"/>
-              <text x="20" y="26" fill="var(--a)" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="2">REPLICA A</text>
-              <text x="20" y="464" fill="var(--b)" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="2">REPLICA B</text>
-              <text x="446" y="228" fill="var(--ink-soft)" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="2">JOIN</text>
-              <g stroke="var(--line-strong)" stroke-width="1">
-                <path d="M560 456v14M552 463h16"/>
-                <path d="M36 456v14M28 463h16"/>
-              </g>
-            </g>
-          </svg>
-          <span class="plate-note">dual replica → single join</span>
-        </div>
-      </section>
 
-      <div class="facts" aria-label="Library facts">
-        <!-- @facts:start -->
+        <div class="hero-visual">
+          <div class="hero-plate">
+            <div class="hero-plate-head">
+              <span class="plate-code">FIG. 01 <span aria-hidden="true">/</span> Convergent lattice</span>
+              <span class="live-flag"><i aria-hidden="true"></i>Live engine / JS</span>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <svg viewBox="0 0 640 440" role="presentation">
+                <defs>
+                  <linearGradient id="beamA" x1="46" y1="0" x2="398" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#14b8a6" stop-opacity=".26"/>
+                    <stop offset=".72" stop-color="#14b8a6" stop-opacity=".07"/>
+                    <stop offset="1" stop-color="#14b8a6" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="beamB" x1="46" y1="0" x2="398" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#f59e0b" stop-opacity=".24"/>
+                    <stop offset=".72" stop-color="#f59e0b" stop-opacity=".06"/>
+                    <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="trunkGrad" x1="398" y1="220" x2="612" y2="182" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#5eead4"/>
+                    <stop offset=".48" stop-color="#fde68a"/>
+                    <stop offset="1" stop-color="#f59e0b"/>
+                  </linearGradient>
+                  <linearGradient id="joinGrad" x1="380" y1="202" x2="416" y2="238" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#5eead4"/>
+                    <stop offset=".5" stop-color="#fde68a"/>
+                    <stop offset="1" stop-color="#f59e0b"/>
+                  </linearGradient>
+                  <radialGradient id="joinHalo" cx=".5" cy=".5" r=".5">
+                    <stop offset="0" stop-color="#5eead4" stop-opacity=".28"/>
+                    <stop offset=".55" stop-color="#f59e0b" stop-opacity=".1"/>
+                    <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <path class="beam a" d="M46 56.0 C148 62.6 276 183.9 398 220 C276 212.1 148 185.4 46 184.0 Z" fill="url(#beamA)"/>
+                <path class="beam b" d="M46 384.0 C148 377.4 276 256.1 398 220 C276 227.9 148 254.6 46 256.0 Z" fill="url(#beamB)"/>
+                <g class="fan a">
+                  <path class="fan-path" d="M46 56.0 C148 62.6 276 183.9 398 220" stroke-width="0.9" opacity="0.24"/>
+                  <path class="fan-path" d="M46 68.8 C148 74.8 276 186.7 398 220" stroke-width="0.9" opacity="0.34"/>
+                  <path class="fan-path" d="M46 81.6 C148 87.1 276 189.6 398 220" stroke-width="0.9" opacity="0.44"/>
+                  <path class="fan-path" d="M46 94.4 C148 99.4 276 192.4 398 220" stroke-width="0.9" opacity="0.54"/>
+                  <path class="fan-path" d="M46 107.2 C148 111.7 276 195.2 398 220" stroke-width="0.9" opacity="0.64"/>
+                  <path class="fan-path" d="M46 120.0 C148 124.0 276 198.0 398 220" stroke-width="1.5" opacity="0.74"/>
+                  <path class="fan-path" d="M46 132.8 C148 136.3 276 200.8 398 220" stroke-width="0.9" opacity="0.64"/>
+                  <path class="fan-path" d="M46 145.6 C148 148.6 276 203.6 398 220" stroke-width="0.9" opacity="0.54"/>
+                  <path class="fan-path" d="M46 158.4 C148 160.9 276 206.4 398 220" stroke-width="0.9" opacity="0.44"/>
+                  <path class="fan-path" d="M46 171.2 C148 173.2 276 209.3 398 220" stroke-width="0.9" opacity="0.34"/>
+                  <path class="fan-path" d="M46 184.0 C148 185.4 276 212.1 398 220" stroke-width="0.9" opacity="0.24"/>
+                </g>
+                <g class="fan b">
+                  <path class="fan-path" d="M46 384.0 C148 377.4 276 256.1 398 220" stroke-width="0.9" opacity="0.24"/>
+                  <path class="fan-path" d="M46 371.2 C148 365.2 276 253.3 398 220" stroke-width="0.9" opacity="0.34"/>
+                  <path class="fan-path" d="M46 358.4 C148 352.9 276 250.4 398 220" stroke-width="0.9" opacity="0.44"/>
+                  <path class="fan-path" d="M46 345.6 C148 340.6 276 247.6 398 220" stroke-width="0.9" opacity="0.54"/>
+                  <path class="fan-path" d="M46 332.8 C148 328.3 276 244.8 398 220" stroke-width="0.9" opacity="0.64"/>
+                  <path class="fan-path" d="M46 320.0 C148 316.0 276 242.0 398 220" stroke-width="1.5" opacity="0.74"/>
+                  <path class="fan-path" d="M46 307.2 C148 303.7 276 239.2 398 220" stroke-width="0.9" opacity="0.64"/>
+                  <path class="fan-path" d="M46 294.4 C148 291.4 276 236.4 398 220" stroke-width="0.9" opacity="0.54"/>
+                  <path class="fan-path" d="M46 281.6 C148 279.1 276 233.6 398 220" stroke-width="0.9" opacity="0.44"/>
+                  <path class="fan-path" d="M46 268.8 C148 266.8 276 230.7 398 220" stroke-width="0.9" opacity="0.34"/>
+                  <path class="fan-path" d="M46 256.0 C148 254.6 276 227.9 398 220" stroke-width="0.9" opacity="0.24"/>
+                </g>
+                <g class="fan-nodes a">
+                  <path class="pin" d="M34 56.0H42"/><circle class="pin-node" cx="46" cy="56.0" r="2.4"/>
+                  <path class="pin" d="M34 68.8H42"/><circle class="pin-node" cx="46" cy="68.8" r="2.4"/>
+                  <path class="pin" d="M34 81.6H42"/><circle class="pin-node" cx="46" cy="81.6" r="2.4"/>
+                  <path class="pin" d="M34 94.4H42"/><circle class="pin-node" cx="46" cy="94.4" r="2.4"/>
+                  <path class="pin" d="M34 107.2H42"/><circle class="pin-node" cx="46" cy="107.2" r="2.4"/>
+                  <path class="pin" d="M34 120.0H42"/><circle class="pin-node" cx="46" cy="120.0" r="2.4"/>
+                  <path class="pin" d="M34 132.8H42"/><circle class="pin-node" cx="46" cy="132.8" r="2.4"/>
+                  <path class="pin" d="M34 145.6H42"/><circle class="pin-node" cx="46" cy="145.6" r="2.4"/>
+                  <path class="pin" d="M34 158.4H42"/><circle class="pin-node" cx="46" cy="158.4" r="2.4"/>
+                  <path class="pin" d="M34 171.2H42"/><circle class="pin-node" cx="46" cy="171.2" r="2.4"/>
+                  <path class="pin" d="M34 184.0H42"/><circle class="pin-node" cx="46" cy="184.0" r="2.4"/>
+                </g>
+                <g class="fan-nodes b">
+                  <path class="pin" d="M34 384.0H42"/><circle class="pin-node" cx="46" cy="384.0" r="2.4"/>
+                  <path class="pin" d="M34 371.2H42"/><circle class="pin-node" cx="46" cy="371.2" r="2.4"/>
+                  <path class="pin" d="M34 358.4H42"/><circle class="pin-node" cx="46" cy="358.4" r="2.4"/>
+                  <path class="pin" d="M34 345.6H42"/><circle class="pin-node" cx="46" cy="345.6" r="2.4"/>
+                  <path class="pin" d="M34 332.8H42"/><circle class="pin-node" cx="46" cy="332.8" r="2.4"/>
+                  <path class="pin" d="M34 320.0H42"/><circle class="pin-node" cx="46" cy="320.0" r="2.4"/>
+                  <path class="pin" d="M34 307.2H42"/><circle class="pin-node" cx="46" cy="307.2" r="2.4"/>
+                  <path class="pin" d="M34 294.4H42"/><circle class="pin-node" cx="46" cy="294.4" r="2.4"/>
+                  <path class="pin" d="M34 281.6H42"/><circle class="pin-node" cx="46" cy="281.6" r="2.4"/>
+                  <path class="pin" d="M34 268.8H42"/><circle class="pin-node" cx="46" cy="268.8" r="2.4"/>
+                  <path class="pin" d="M34 256.0H42"/><circle class="pin-node" cx="46" cy="256.0" r="2.4"/>
+                </g>
+                <path class="hero-flow a" d="M46 107.2 C148 111.7 276 195.2 398 220"/>
+                <path class="hero-flow b" d="M46 332.8 C148 328.3 276 244.8 398 220"/>
+                <path class="trunk ghost g1" d="M398 220 C465 220 514 202 608 182"/>
+                <path class="trunk ghost g2" d="M398 220 C465 220 514 224 608 206"/>
+                <path class="trunk" d="M398 220 C465 220 514 204 608 186"/>
+                <path class="trunk-tip" d="M600 178 L612 185 602 194" fill="none"/>
+                <circle cx="398" cy="220" r="54" fill="url(#joinHalo)"/>
+                <circle class="join-orbit" cx="398" cy="220" r="27"/>
+                <circle class="join-orbit inner" cx="398" cy="220" r="17"/>
+                <path class="join-diamond" d="M398 203 L415 220 398 237 381 220Z" fill="url(#joinGrad)"/>
+                <path class="join-core" d="M398 214 L404 220 398 226 392 220Z"/>
+                <g class="art-labels">
+                  <text class="lbl a" x="46" y="34">REPLICA A</text>
+                  <text class="lbl muted" x="128" y="34">local state / id: a</text>
+                  <text class="lbl b" x="46" y="426">REPLICA B</text>
+                  <text class="lbl muted" x="128" y="426">local state / id: b</text>
+                  <text class="lbl join" x="420" y="198">JOIN NODE</text>
+                  <text class="lbl muted" x="420" y="258">max / state vector</text>
+                  <text class="lbl muted" x="532" y="214">PEER VIEW</text>
+                </g>
+                <g class="art-ruler">
+                  <path class="ruler-base" d="M46 402H606"/>
+                  <path class="ruler-tick" d="M46 402V410"/>
+                  <path class="ruler-tick" d="M66 402V406"/>
+                  <path class="ruler-tick" d="M86 402V406"/>
+                  <path class="ruler-tick" d="M106 402V406"/>
+                  <path class="ruler-tick" d="M126 402V410"/>
+                  <path class="ruler-tick" d="M146 402V406"/>
+                  <path class="ruler-tick" d="M166 402V406"/>
+                  <path class="ruler-tick" d="M186 402V406"/>
+                  <path class="ruler-tick" d="M206 402V410"/>
+                  <path class="ruler-tick" d="M226 402V406"/>
+                  <path class="ruler-tick" d="M246 402V406"/>
+                  <path class="ruler-tick" d="M266 402V406"/>
+                  <path class="ruler-tick" d="M286 402V410"/>
+                  <path class="ruler-tick" d="M306 402V406"/>
+                  <path class="ruler-tick" d="M326 402V406"/>
+                  <path class="ruler-tick" d="M346 402V406"/>
+                  <path class="ruler-tick" d="M366 402V410"/>
+                  <path class="ruler-tick" d="M386 402V406"/>
+                  <path class="ruler-tick" d="M406 402V406"/>
+                  <path class="ruler-tick" d="M426 402V406"/>
+                  <path class="ruler-tick" d="M446 402V410"/>
+                  <path class="ruler-tick" d="M466 402V406"/>
+                  <path class="ruler-tick" d="M486 402V406"/>
+                  <path class="ruler-tick" d="M506 402V406"/>
+                  <path class="ruler-tick" d="M526 402V410"/>
+                  <path class="ruler-tick" d="M546 402V406"/>
+                  <path class="ruler-tick" d="M566 402V406"/>
+                  <path class="ruler-tick" d="M586 402V406"/>
+                  <path class="ruler-tick" d="M606 402V410"/>
+                  <text class="ruler-label" x="46" y="426">a</text>
+                  <text class="ruler-label" x="228" y="426">vv</text>
+                  <text class="ruler-label" x="398" y="426">join</text>
+                  <text class="ruler-label" x="606" y="426">peer</text>
+                </g>
+                <g class="art-marks">
+                  <path d="M18 46V28H36"/>
+                  <path d="M622 46V28H604"/>
+                  <path d="M18 394V412H36"/>
+                  <path d="M622 394V412H604"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="hero-console" id="homeLab">
+              <div class="console-side side-a">
+                <div class="console-tag"><i aria-hidden="true"></i>Replica A<span>id: a</span></div>
+                <div class="console-readout"><b id="homeAVal">0</b><span>local value</span></div>
+                <div class="console-meter" aria-hidden="true"><i id="homeMeterA"></i></div>
+                <div class="console-actions">
+                  <button class="mini-btn" type="button" data-home-act="a">+1</button>
+                  <button class="mini-btn" type="button" data-home-act="a3">+3</button>
+                </div>
+              </div>
+              <div class="console-join">
+                <button class="join-btn" id="homeSync" type="button">
+                  <span>Join</span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h10M8 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                </button>
+                <span class="status-pill diverged" id="homeStatus"><i aria-hidden="true"></i><span>loading engine</span></span>
+              </div>
+              <div class="console-side side-b">
+                <div class="console-tag"><i aria-hidden="true"></i>Replica B<span>id: b</span></div>
+                <div class="console-readout"><b id="homeBVal">0</b><span>local value</span></div>
+                <div class="console-meter" aria-hidden="true"><i id="homeMeterB"></i></div>
+                <div class="console-actions">
+                  <button class="mini-btn" type="button" data-home-act="b">+1</button>
+                  <button class="mini-btn" type="button" data-home-act="b3">+3</button>
+                </div>
+              </div>
+              <div class="console-foot">
+                <span id="homeNote">Two replicas, one join. Every value comes from the compiled library.</span>
+                <button class="reset-btn" id="homeReset" type="button">Reset specimen</button>
+              </div>
+            </div>
+          </div>
+          <div class="note warn engine-warn" id="homeWarn" style="display:none">The compiled engine (<code>docs/engine/mooncrdt.js</code>) is not loaded. Build it with <code>moon build --target js ./src/examples/browser</code> and serve <code>docs/</code> over HTTP.</div>
+        </div>
+      </div>
+
+      <div class="wrap facts-wrap">
+        <div class="facts-head">
+          <span>Specimen data</span>
+          <span>Read from package interfaces</span>
+        </div>
+        <div class="facts" aria-label="Library facts">
+          <!-- @facts:start -->
         <div class="fact"><b>6</b><span>packages</span></div>
         <div class="fact"><b>88</b><span>public symbols</span></div>
         <div class="fact"><b>4</b><span>compiled targets</span></div>
         <div class="fact"><b>5</b><span>join laws</span></div>
         <!-- @facts:end -->
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="join-band" aria-hidden="true"><span class="knot"></span><span>associative · commutative · idempotent</span><span class="knot"></span></div>
+    <div class="join-band" aria-hidden="true"><span class="knot"></span><span>associative / commutative / idempotent</span><span class="knot"></span></div>
 
     <div class="wrap">
-      <section class="section" aria-labelledby="shapesTitle">
+      <section class="section" id="shapes" aria-labelledby="shapesTitle">
         <div class="section-head">
           <div>
-            <p class="eyebrow">What is inside</p>
-            <h2 id="shapesTitle">Every shape joins the same way.</h2>
+            <p class="eyebrow"><span class="sec-no">02</span> What is inside</p>
+            <h2 id="shapesTitle">Every shape joins<br>the same way.</h2>
           </div>
-          <p>The library separates causal metadata from concrete replicated values. Each package owns one concern, and every value exposes the same join-semilattice contract.</p>
+          <div class="section-aside">
+            <p>One causal core, six focused packages. Each replicated value exposes a join that is associative, commutative, and idempotent, so peers can merge in any order they receive.</p>
+            <a class="text-link" href="api.html">Browse the API reference <span aria-hidden="true">/</span></a>
+          </div>
         </div>
-        <div class="grid-features">
-          <article class="plate">
-            <div class="plate-kicker"><span class="num">01</span><span>state</span></div>
+
+        <div class="bento">
+          <article class="plate bento-card span4">
+            <div class="card-top">
+              <span class="card-code">01 <span aria-hidden="true">/</span> State</span>
+              <svg class="card-glyph" viewBox="0 0 52 40" aria-hidden="true">
+                <path d="M6 34V18M16 34V10M26 34V22M36 34V6" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M4 34H46M6 18H16M16 10H26M26 22H36" fill="none" stroke="var(--a)" stroke-width="2"/>
+                <path d="M46 12l3 3-3 3-3-3z" fill="var(--b)"/>
+              </svg>
+            </div>
             <h3>Counters &amp; registers</h3>
-            <p>Grow-only and positive-negative counters, a clock-ordered last-writer-wins register, a multi-value register, and an observed-remove set.</p>
+            <p>A grow-only and positive-negative counter, a hybrid-clock last-writer-wins register, a multi-value register, and an observed-remove set. Every join takes a per-replica maximum or a clock winner.</p>
             <ul class="feature-list">
               <li>GCounter</li><li>PNCounter</li><li>LwwRegister</li><li>MvRegister</li><li>OrSet</li>
             </ul>
           </article>
-          <article class="plate">
-            <div class="plate-kicker"><span class="num">02</span><span>doc</span></div>
+
+          <article class="plate bento-card span4">
+            <div class="card-top">
+              <span class="card-code">02 <span aria-hidden="true">/</span> Doc</span>
+              <svg class="card-glyph" viewBox="0 0 52 40" aria-hidden="true">
+                <path d="M8 10h36M8 18h26M8 26h16" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M8 34h9M21 34h9M34 34h9" fill="none" stroke="var(--a)" stroke-width="2"/>
+                <path d="M28 27l4 4-4 4-4-4z" fill="var(--b)"/>
+              </svg>
+            </div>
             <h3>Document deltas</h3>
-            <p>Scalar JSON values merge by hybrid logical clock. Deltas travel as a compact LEB128 byte stream and decode back to exact operations.</p>
+            <p>Scalar JSON-style values ordered by hybrid logical clock. Deltas encode into a compact LEB128 stream and decode back to exact operations, ready for any transport.</p>
             <ul class="feature-list">
               <li>DocCrdt</li><li>DocOp</li><li>DocValue</li><li>encode_delta</li><li>decode_delta</li>
             </ul>
           </article>
-          <article class="plate">
-            <div class="plate-kicker"><span class="num">03</span><span>text</span></div>
+
+          <article class="plate bento-card span4">
+            <div class="card-top">
+              <span class="card-code">03 <span aria-hidden="true">/</span> Text</span>
+              <svg class="card-glyph" viewBox="0 0 52 40" aria-hidden="true">
+                <path d="M7 30h38" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 30V12M20 30V18M28 30V9M36 30V16" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M44 8v22" fill="none" stroke="var(--a)" stroke-width="2"/>
+                <path d="M41 30h6l-3 4z" fill="var(--b)"/>
+              </svg>
+            </div>
             <h3>Collaborative text</h3>
-            <p>Character items carry left and right origins. Concurrent insertions resolve deterministically, deletions become tombstones, and deltas follow state vectors.</p>
+            <p>Character items carry left and right origins. Concurrent insertions settle deterministically, deletions remain as tombstones, and deltas follow causal order.</p>
             <ul class="feature-list">
               <li>YataText</li><li>YataItem</li><li>ItemId</li><li>integrate</li><li>delta_since</li>
             </ul>
           </article>
-          <article class="plate wide">
-            <div class="plate-kicker"><span class="num">04</span><span>spec</span></div>
+
+          <article class="plate bento-card span7 inverted">
+            <div class="card-top">
+              <span class="card-code">04 <span aria-hidden="true">/</span> Causal core</span>
+              <span class="card-tag">mooncrdt/spec</span>
+            </div>
             <h3>Causal clocks at the base</h3>
-            <p>Replica identifiers, Lamport clocks, hybrid logical clocks, and version vectors live in one small package. Document and text sync both speak the same state-vector language, so any transport can carry a delta as plain bytes or item lists.</p>
-            <ul class="feature-list">
+            <p>Replica identifiers, Lamport clocks, hybrid logical clocks, and version vectors live in one small package. Documents and text both speak the same state-vector language, so any transport can carry a delta as plain bytes or item lists.</p>
+            <div class="causal-chain" aria-hidden="true">
+              <span>ReplicaId</span><i></i><span>Hlc</span><i></i><span>VersionVector</span><i></i><span class="strong">Delta</span>
+            </div>
+            <ul class="feature-list light">
               <li>ReplicaId</li><li>LamportClock</li><li>Hlc</li><li>VersionVector</li><li>Crdt</li>
             </ul>
+            <svg class="spec-watermark" viewBox="0 0 300 216" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width="1.2">
+                <path d="M14 108 C62 22 138 12 168 66 C186 98 214 108 286 96"/>
+                <path d="M14 108 C62 194 138 204 168 150 C186 118 214 108 286 120"/>
+                <path d="M72 108 C104 60 156 56 180 88 C194 106 218 112 252 108"/>
+                <path d="M72 108 C104 156 156 160 180 128 C194 110 218 104 252 108"/>
+                <path d="M180 78 L210 108 180 138 150 108Z"/>
+                <path d="M180 92 L196 108 180 124 164 108Z"/>
+                <path d="M238 20v18M229 29h18M238 178v18M229 187h18"/>
+              </g>
+            </svg>
           </article>
-          <article class="plate">
-            <div class="plate-kicker"><span class="num">05</span><span>laws</span></div>
-            <h3>Proof-carrying join laws</h3>
-            <p>Commutativity, associativity, idempotence, clock monotonicity, and deterministic tie-breaking are stated as proof obligations and shipped as small checked functions.</p>
-          </article>
-          <article class="plate full">
-            <div class="plate-kicker"><span class="num">06</span><span>access</span></div>
-            <h3>Four targets, one source</h3>
-            <p>Builds and tests on wasm, wasm-gc, js, and native from a single dependency set with no platform-specific core logic.</p>
-          </article>
+
+          <div class="bento-stack span5">
+            <article class="plate bento-card compact">
+              <div class="card-top">
+                <span class="card-code">05 <span aria-hidden="true">/</span> Laws</span>
+                <svg class="card-glyph small" viewBox="0 0 40 36" aria-hidden="true">
+                  <path d="M20 4l14 14-14 14L6 18z" fill="none" stroke="currentColor" stroke-width="2"/>
+                  <path d="M14 18l4 4 8-8" fill="none" stroke="var(--a)" stroke-width="2"/>
+                </svg>
+              </div>
+              <h3>Proof-carrying join laws</h3>
+              <p>Commutativity, associativity, idempotence, clock monotonicity, and deterministic tie-breaking are stated as small checked functions and proved in the package.</p>
+            </article>
+            <article class="plate bento-card compact">
+              <div class="card-top">
+                <span class="card-code">06 <span aria-hidden="true">/</span> Targets</span>
+                <svg class="card-glyph small" viewBox="0 0 40 36" aria-hidden="true">
+                  <path d="M4 18h32M20 2v32" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                  <rect x="14" y="12" width="12" height="12" fill="none" stroke="var(--a)" stroke-width="2"/>
+                  <rect x="17" y="15" width="6" height="6" fill="var(--b)"/>
+                </svg>
+              </div>
+              <h3>Four targets, one source</h3>
+              <p>Wasm, wasm-gc, JavaScript, and native compile from one dependency set with no platform-specific core logic.</p>
+            </article>
+          </div>
         </div>
       </section>
     </div>
 
-    <div class="join-band" aria-hidden="true"><span class="knot"></span><span>run the real library</span><span class="knot"></span></div>
+    <div class="join-band" aria-hidden="true"><span class="knot"></span><span>one direction of travel</span><span class="knot"></span></div>
 
     <div class="wrap">
-      <section class="section" aria-labelledby="liveTitle">
+      <section class="section mechanics" id="mechanics" aria-labelledby="mechanicsTitle">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Live specimen</p>
-            <h2 id="liveTitle">Two replicas, one joined value.</h2>
+            <p class="eyebrow"><span class="sec-no">03</span> Sync mechanics</p>
+            <h2 id="mechanicsTitle">From local edit<br>to agreement.</h2>
           </div>
-          <p>This panel loads the library compiled to JavaScript. Click either replica, then join; every value and state comes straight from the compiled module.</p>
+          <div class="section-aside">
+            <p>Every type exposes two beats: answer what the peer has not seen, then join what arrives. The order of delivery is not part of the contract.</p>
+          </div>
         </div>
-        <div class="grid-features">
-          <div class="plate wide" style="padding:0;clip-path:none">
-            <div class="specimen" id="homeLab">
-              <div class="specimen-side a">
-                <div class="specimen-label"><b>Replica A</b><span class="mono">id: a</span></div>
-                <div class="meter" aria-hidden="true"><i id="homeMeterA"></i></div>
-                <div class="readout" id="homeAVal">0</div>
-                <div class="specimen-controls">
-                  <button class="btn small" type="button" data-home-act="a">A + 1</button>
-                  <button class="btn small ghost" type="button" data-home-act="a3">A + 3</button>
-                </div>
+
+        <div class="mechanics-grid">
+          <ol class="steps">
+            <li>
+              <span class="step-num">01</span>
+              <div>
+                <h3>Edit locally</h3>
+                <p>Mutate one replica. Hybrid-logical time and the local sequence advance with the edit, even while the link is down.</p>
               </div>
-              <div class="specimen-side b">
-                <div class="specimen-label"><b>Replica B</b><span class="mono">id: b</span></div>
-                <div class="meter" aria-hidden="true"><i id="homeMeterB"></i></div>
-                <div class="readout" id="homeBVal">0</div>
-                <div class="specimen-controls">
-                  <button class="btn small accent-b" type="button" data-home-act="b">B + 1</button>
-                  <button class="btn small ghost" type="button" data-home-act="b3">B + 3</button>
-                </div>
+            </li>
+            <li>
+              <span class="step-num">02</span>
+              <div>
+                <h3>Ask the state vector</h3>
+                <p><code>delta_since(remote_vv)</code> selects only the operations or items the peer has not covered yet.</p>
               </div>
-              <div class="specimen-foot">
-                <button class="btn small" type="button" id="homeSync">Join replicas</button>
-                <button class="btn small ghost" type="button" id="homeReset">Reset</button>
-                <span class="status-pill diverged" id="homeStatus"><i aria-hidden="true"></i><span>loading engine</span></span>
-                <span class="mono" id="homeNote" style="font-size:.62rem;color:var(--muted)"></span>
+            </li>
+            <li>
+              <span class="step-num">03</span>
+              <div>
+                <h3>Pack the delta</h3>
+                <p><code>encode_delta</code> writes one LEB128 frame. Text streams item records in causal order, origins first.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">04</span>
+              <div>
+                <h3>Join on arrival</h3>
+                <p><code>apply_delta</code> and <code>merge</code> are associative, commutative, and idempotent. Replaying a frame is harmless.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="wire-plate" aria-label="Example delta wire frame">
+            <div class="wire-head">
+              <span>Frame specimen</span>
+              <span class="wire-live"><i aria-hidden="true"></i>LEB128 / delta</span>
+            </div>
+            <div class="wire-body">
+              <div class="wire-op">
+                <span class="wire-op-key">op count</span>
+                <div class="byte-row"><b class="b-neutral">01</b></div>
+                <span class="wire-op-note">one operation</span>
+              </div>
+              <div class="wire-op">
+                <span class="wire-op-key">key</span>
+                <div class="byte-row"><b class="b-a">05</b><b class="b-a">74</b><b class="b-a">69</b><b class="b-a">74</b><b class="b-a">6c</b><b class="b-a">65</b></div>
+                <span class="wire-op-note">"title"</span>
+              </div>
+              <div class="wire-op">
+                <span class="wire-op-key">replica</span>
+                <div class="byte-row"><b class="b-b">01</b><b class="b-b">61</b></div>
+                <span class="wire-op-note">"a"</span>
+              </div>
+              <div class="wire-op">
+                <span class="wire-op-key">clock + seq</span>
+                <div class="byte-row"><b class="b-muted">01</b><b class="b-muted">00</b><b class="b-muted">01</b></div>
+                <span class="wire-op-note">wall / logical / seq</span>
+              </div>
+              <div class="wire-op">
+                <span class="wire-op-key">value</span>
+                <div class="byte-row"><b class="b-tag">04</b><b class="b-value">07</b><b class="b-value">6c</b><b class="b-value">61</b><b class="b-value">74</b><b class="b-value">74</b><b class="b-value">69</b><b class="b-value">63</b><b class="b-value">65</b></div>
+                <span class="wire-op-note">Str("lattice")</span>
               </div>
             </div>
-          </div>
-          <div class="plate" style="grid-column:span 4;min-width:0">
-            <div class="plate-kicker"><span class="num">snippet</span><span>MoonBit</span></div>
-            <p style="margin-bottom:.7rem">The same join in eleven lines of MoonBit.</p>
-            <figure class="code-frame" style="margin:0">
-              <div class="code-head"><span class="lang">MoonBit</span><span class="spacer"></span><button class="copy-btn" type="button" data-copy>Copy</button></div>
-              <pre data-lang="mbt">test "home_counter_join" {
-  let a = @mooncrdt.replica("a")
-  let b = @mooncrdt.replica("b")
-  let left = @mooncrdt.gcounter()
-  let right = @mooncrdt.gcounter()
-  left.inc(a, delta=3UL)
-  right.inc(b, delta=2UL)
-  assert_eq(left.merge(right).value(), 5UL)
-  assert_eq(left.merge(right), right.merge(left))
-}</pre>
-            </figure>
+            <div class="wire-foot">
+              <span>title = Str("lattice")</span>
+              <span>21 bytes</span>
+            </div>
           </div>
         </div>
-        <div class="note" id="homeWarn" style="margin-top:1rem;display:none">The compiled engine (<code>docs/engine/mooncrdt.js</code>) is not loaded. Build it with <code>moon build --target js ./src/examples/browser</code> and serve <code>docs/</code> over HTTP.</div>
       </section>
     </div>
 
-    <div class="join-band" aria-hidden="true"><span class="knot"></span><span>packages &amp; operations</span><span class="knot"></span></div>
+    <div class="join-band" aria-hidden="true"><span class="knot"></span><span>surface and substance</span><span class="knot"></span></div>
 
     <div class="wrap">
-      <section class="section" aria-labelledby="mapTitle">
+      <section class="section" id="interface" aria-labelledby="interfaceTitle">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Package map</p>
-            <h2 id="mapTitle">Small surface, complete model.</h2>
+            <p class="eyebrow"><span class="sec-no">04</span> Interface</p>
+            <h2 id="interfaceTitle">Small surface.<br>Complete model.</h2>
           </div>
-          <p>Import the root package for factories, or reach for a focused package when you want the concrete types directly.</p>
+          <div class="section-aside">
+            <p>Import factories from the root package, or reach directly for a focused package. Everything is plain data with explicit merge methods.</p>
+          </div>
         </div>
-        <div class="table-scroll">
-          <table class="matrix">
-            <thead>
-              <tr><th>Package</th><th>What it provides</th><th>Key entries</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><code>mooncrdt</code></td><td>Factory functions for replicas, counters, sets, documents, and text.</td><td><code>replica</code>, <code>gcounter</code>, <code>pncounter</code>, <code>orset</code>, <code>doc</code>, <code>text</code></td></tr>
-              <tr><td><code>mooncrdt/spec</code></td><td>Replica ids, clocks, version vectors, and the merge trait.</td><td><code>ReplicaId</code>, <code>Hlc</code>, <code>VersionVector</code>, <code>Crdt</code></td></tr>
-              <tr><td><code>mooncrdt/state</code></td><td>Counters, registers, and observed-remove sets.</td><td><code>GCounter</code>, <code>PNCounter</code>, <code>LwwRegister</code>, <code>MvRegister</code>, <code>OrSet</code></td></tr>
-              <tr><td><code>mooncrdt/doc</code></td><td>JSON-style document CRDT and its LEB128 wire codec.</td><td><code>DocCrdt</code>, <code>DocValue</code>, <code>encode_delta</code>, <code>decode_delta</code></td></tr>
-              <tr><td><code>mooncrdt/text</code></td><td>Sequence CRDT, integration, and state-vector deltas.</td><td><code>YataText</code>, <code>YataItem</code>, <code>integrate</code></td></tr>
-              <tr><td><code>mooncrdt/laws</code></td><td>Proof obligations for the join laws and clocks.</td><td><code>law_gcounter_comm</code>, <code>law_lamport_monotone</code></td></tr>
-            </tbody>
-          </table>
+
+        <div class="interface-grid">
+          <div class="code-card">
+            <div class="code-card-head">
+              <span>Quick start <span aria-hidden="true">/</span> MoonBit</span>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre data-lang="mbt"><span class="tok-k">test</span> <span class="tok-s">"home_counter_join"</span> {
+  <span class="tok-k">let</span> a = <span class="tok-mod">@mooncrdt</span>.<span class="tok-fn">replica</span>(<span class="tok-s">"a"</span>)
+  <span class="tok-k">let</span> b = <span class="tok-mod">@mooncrdt</span>.<span class="tok-fn">replica</span>(<span class="tok-s">"b"</span>)
+  <span class="tok-k">let</span> left = <span class="tok-mod">@mooncrdt</span>.<span class="tok-fn">gcounter</span>()
+  <span class="tok-k">let</span> right = <span class="tok-mod">@mooncrdt</span>.<span class="tok-fn">gcounter</span>()
+  left.<span class="tok-fn">inc</span>(a, delta=<span class="tok-n">3UL</span>)
+  right.<span class="tok-fn">inc</span>(b, delta=<span class="tok-n">2UL</span>)
+  <span class="tok-fn">assert_eq</span>(left.<span class="tok-fn">merge</span>(right).<span class="tok-fn">value</span>(), <span class="tok-n">5UL</span>)
+  <span class="tok-fn">assert_eq</span>(left.<span class="tok-fn">merge</span>(right), right.<span class="tok-fn">merge</span>(left))
+}</pre>
+            <div class="code-card-foot">
+              <span>Two copies, one joined value.</span>
+              <a class="text-link" href="guide.html">Continue with the guide <span aria-hidden="true">/</span></a>
+            </div>
+          </div>
+
+          <div class="manifest">
+            <div class="manifest-head">
+              <span>Module manifest</span>
+              <span>6 packages</span>
+            </div>
+            <a class="manifest-row" href="api.html#pkg-mooncrdt">
+              <span class="m-no">01</span>
+              <code>mooncrdt</code>
+              <span class="m-role">Root factories for every replica and value</span>
+            </a>
+            <a class="manifest-row" href="api.html#pkg-spec">
+              <span class="m-no">02</span>
+              <code>mooncrdt/spec</code>
+              <span class="m-role">Replica ids, clocks, version vectors, merge trait</span>
+            </a>
+            <a class="manifest-row" href="api.html#pkg-state">
+              <span class="m-no">03</span>
+              <code>mooncrdt/state</code>
+              <span class="m-role">Counters, registers, observed-remove set</span>
+            </a>
+            <a class="manifest-row" href="api.html#pkg-doc">
+              <span class="m-no">04</span>
+              <code>mooncrdt/doc</code>
+              <span class="m-role">Document CRDT and LEB128 delta codec</span>
+            </a>
+            <a class="manifest-row" href="api.html#pkg-text">
+              <span class="m-no">05</span>
+              <code>mooncrdt/text</code>
+              <span class="m-role">Collaborative text sequence and tombstones</span>
+            </a>
+            <a class="manifest-row" href="api.html#pkg-laws">
+              <span class="m-no">06</span>
+              <code>mooncrdt/laws</code>
+              <span class="m-role">Join and clock proof obligations</span>
+            </a>
+          </div>
         </div>
-        <div class="note" style="margin-top:1rem">Want every signature and description? The <a href="api.html">API reference</a> is generated from the package interfaces and source docs. For a step-by-step tour, read the <a href="guide.html">guide</a>.</div>
       </section>
     </div>
+
+    <section class="cta-band" aria-labelledby="ctaTitle">
+      <div class="wrap cta-inner">
+        <div>
+          <p class="eyebrow light">Ready to join</p>
+          <h2 id="ctaTitle">Run the lattice in your browser.</h2>
+        </div>
+        <div class="cta-actions">
+          <a class="btn primary light" href="showcase.html">Open the live lab</a>
+          <a class="btn ghost light" href="guide.html">Read the guide</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
+    <div class="wrap footer-grid">
       <div class="footer-brand">
-        <span>mooncrdt · join-semilattice CRDTs for MoonBit · Apache-2.0</span>
-        <span>Pure in-memory core. State-vector deltas. Four compiled targets.</span>
+        <a class="footer-lockup" href="index.html">
+          <img src="assets/logo.svg" alt="" width="58" height="29">
+          <b>mooncrdt</b>
+        </a>
+        <p>Join-semilattice CRDTs for MoonBit. Pure in-memory core, state-vector deltas, four compiled targets.</p>
       </div>
-      <div class="footer-links">
+      <nav class="footer-col" aria-label="Documentation">
+        <span>Documentation</span>
         <a href="index.html">Home</a>
         <a href="guide.html">Guide</a>
         <a href="api.html">API</a>
         <a href="showcase.html">Showcase</a>
+      </nav>
+      <nav class="footer-col" aria-label="Project">
+        <span>Project</span>
         <a href="https://github.com/moonbitstack/mooncrdt" rel="noopener">github.com/moonbitstack/mooncrdt</a>
-      </div>
+        <span class="footer-note">Apache-2.0</span>
+        <span class="footer-note">moonbitstack collection</span>
+      </nav>
+    </div>
+    <div class="wrap footer-base">
+      <span>Semilattice CRDTs / MoonBit</span>
+      <span>No transport lock-in</span>
     </div>
   </footer>
   <script src="assets/site.js" defer></script>

@@ -1,4 +1,4 @@
-<p><img src="docs/assets/logo.svg" alt="mooncrdt" width="118"></p>
+<p><img src="docs/assets/logo.svg" alt="mooncrdt" width="132"></p>
 
 # mooncrdt
 

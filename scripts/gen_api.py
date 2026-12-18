@@ -363,7 +363,7 @@ def shell(title: str, desc: str, body: str, active: str) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(title)}</title>
   <meta name="description" content="{html.escape(desc)}">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 38C16 12 34 10 44 26c6 10 12 10 12 6' fill='none' stroke='%2314b8a6' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M8 26c8 26 26 28 36 12 6-10 12-10 12-6' fill='none' stroke='%23f59e0b' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg transform='translate(0 16) scale(.3333)' fill='none' stroke-linecap='round'%3E%3Cpath d='M93 38 C80 18 52 12 30 27 C7 42 9 70 32 80 C56 90 83 73 93 55' stroke='%2314b8a6' stroke-width='12.5'/%3E%3Cpath d='M99 58 C112 78 140 84 162 69 C185 54 183 26 160 16 C136 6 109 23 99 41' stroke='%23f59e0b' stroke-width='12.5'/%3E%3C/g%3E%3Cpath fill-rule='evenodd' d='M32 24.7 L39.3 32 32 39.3 24.7 32Z M32 29 L35 32 32 35 29 32Z' fill='%23f59e0b'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
@@ -392,7 +392,7 @@ def shell(title: str, desc: str, body: str, active: str) -> str:
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html" aria-label="mooncrdt home">
-        <img src="assets/logo.svg" alt="" width="56" height="32">
+        <img src="assets/logo.svg" alt="" width="62" height="31">
         <span class="brand-word">
           <b>mooncrdt</b>
           <span>join-semilattice crdt</span>
@@ -432,20 +432,33 @@ def shell(title: str, desc: str, body: str, active: str) -> str:
 {body}
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div class="footer-brand">
-        <span>mooncrdt · join-semilattice CRDTs for MoonBit · Apache-2.0</span>
-        <span>Pure in-memory core. State-vector deltas. Four compiled targets.</span>
+      <div class="wrap footer-grid">
+        <div class="footer-brand">
+          <a class="footer-lockup" href="index.html">
+            <img src="assets/logo.svg" alt="" width="58" height="29">
+            <b>mooncrdt</b>
+          </a>
+          <p>Join-semilattice CRDTs for MoonBit. Pure in-memory core, state-vector deltas, four compiled targets.</p>
+        </div>
+        <nav class="footer-col" aria-label="Documentation">
+          <span>Documentation</span>
+          <a href="index.html">Home</a>
+          <a href="guide.html">Guide</a>
+          <a href="api.html">API</a>
+          <a href="showcase.html">Showcase</a>
+        </nav>
+        <nav class="footer-col" aria-label="Project">
+          <span>Project</span>
+          <a href="https://github.com/moonbitstack/mooncrdt" rel="noopener">github.com/moonbitstack/mooncrdt</a>
+          <span class="footer-note">Apache-2.0</span>
+          <span class="footer-note">moonbitstack collection</span>
+        </nav>
       </div>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="guide.html">Guide</a>
-        <a href="api.html">API</a>
-        <a href="showcase.html">Showcase</a>
-        <a href="https://github.com/moonbitstack/mooncrdt" rel="noopener">github.com/moonbitstack/mooncrdt</a>
+      <div class="wrap footer-base">
+        <span>Semilattice CRDTs / MoonBit</span>
+        <span>No transport lock-in</span>
       </div>
-    </div>
-  </footer>
+    </footer>
   <script src="assets/site.js" defer></script>
 </body>
 </html>

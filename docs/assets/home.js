@@ -45,7 +45,13 @@ function render(snapshot, syncLabel) {
     setStatus(false, "views diverged");
   }
   if (noteEl) {
-    noteEl.textContent = syncLabel || "";
+    if (syncLabel) {
+      noteEl.textContent = syncLabel;
+    } else if (snapshot.converged) {
+      noteEl.textContent = "Both replicas mirror the same state. Edit one side, then join.";
+    } else {
+      noteEl.textContent = "Local edits differ. Press Join to merge both views.";
+    }
   }
 }
 
