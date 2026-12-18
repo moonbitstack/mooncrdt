@@ -71,61 +71,109 @@
     </div>
   </header>
 
-  <main>
-    <div class="wrap" style="padding-top:clamp(2.2rem,5vw,4rem)">
-      <p class="eyebrow">Interactive lab</p>
-      <h1 class="display" style="font-size:clamp(2.3rem,5vw,4rem);margin:.65rem 0 1rem">The lattice, live in your tab.</h1>
-      <p class="lede" style="margin-bottom:1.8rem">This page imports the real library compiled to JavaScript as an ES module. Edit either replica, cut the link to work offline, reorder delivery, and sync: every displayed value, state vector, and wire byte is produced by the compiled CRDT code.</p>
-      <div class="engine-warn" id="engineWarn">The compiled engine (<code>docs/engine/mooncrdt.js</code>) did not load. Build it with <code>moon build --target js ./src/examples/browser</code>, copy the emitted JS to <code>docs/engine/mooncrdt.js</code>, and serve <code>docs/</code> over HTTP.</div>
+  <main class="showcase-page">
+    <div class="wrap showcase-hero">
+      <div class="showcase-copy">
+        <p class="hero-index"><span class="idx">02</span><span class="rule" aria-hidden="true"></span><span>Interactive lab / live engine</span></p>
+        <h1 class="showcase-title">The lattice, <span class="join-word">live</span><br>in your tab.</h1>
+        <p class="lede">This page imports the real library compiled to JavaScript as an ES module. Edit either replica, cut the link to work offline, reorder delivery, and sync: every displayed value, state vector, slot map, and wire byte is produced by the compiled CRDT code.</p>
+      </div>
+      <aside class="lab-spec" aria-label="Session specification">
+        <div class="lab-spec-head">
+          <span>Session spec</span>
+          <span class="live-flag"><i aria-hidden="true"></i>Live engine / JS</span>
+        </div>
+        <dl>
+          <div><dt>Engine</dt><dd>docs/engine/mooncrdt.js</dd></div>
+          <div><dt>Channels</dt><dd>5 CRDT families</dd></div>
+          <div><dt>Payload</dt><dd>state vector / LEB128</dd></div>
+          <div><dt>State</dt><dd>two in-memory replicas</dd></div>
+        </dl>
+      </aside>
     </div>
 
-    <div class="wrap" style="padding-bottom:clamp(2rem,4vw,3rem)">
-      <div class="channel-rail" role="tablist" aria-label="CRDT channels" id="channelRail">
-        <button class="channel-btn" type="button" role="tab" aria-selected="true" data-channel="counter"><span class="idx">01</span>Counter</button>
-        <button class="channel-btn" type="button" role="tab" aria-selected="false" data-channel="register"><span class="idx">02</span>Register</button>
-        <button class="channel-btn" type="button" role="tab" aria-selected="false" data-channel="orset"><span class="idx">03</span>OR-Set</button>
-        <button class="channel-btn" type="button" role="tab" aria-selected="false" data-channel="doc"><span class="idx">04</span>Document</button>
-        <button class="channel-btn" type="button" role="tab" aria-selected="false" data-channel="text"><span class="idx">05</span>Text</button>
+    <div class="wrap lab-wrap">
+      <div class="engine-warn" id="engineWarn">The compiled engine (<code>docs/engine/mooncrdt.js</code>) did not load. Build it with <code>moon build --target js ./src/examples/browser</code>, copy the emitted JS to <code>docs/engine/mooncrdt.js</code>, and serve <code>docs/</code> over HTTP.</div>
+
+      <div class="channel-bar">
+        <div class="channel-rail" role="tablist" aria-label="CRDT channels" id="channelRail">
+          <button class="channel-btn" type="button" role="tab" aria-selected="true" data-channel="counter"><span class="idx">01</span>Counter</button>
+          <button class="channel-btn" type="button" role="tab" aria-selected="false" data-channel="register"><span class="idx">02</span>Register</button>
+          <button class="channel-btn" type="button" role="tab" aria-selected="false" data-channel="orset"><span class="idx">03</span>OR-Set</button>
+          <button class="channel-btn" type="button" role="tab" aria-selected="false" data-channel="doc"><span class="idx">04</span>Document</button>
+          <button class="channel-btn" type="button" role="tab" aria-selected="false" data-channel="text"><span class="idx">05</span>Text</button>
+        </div>
+        <span class="channel-meta"><i aria-hidden="true"></i>5 channels / compiled module</span>
       </div>
       <p class="channel-desc" id="channelDesc">Two positive-negative counters. Increment or decrement either replica locally, then join; slots merge by maximum per replica.</p>
 
-      <div class="lab-grid">
+      <div class="lab-grid" data-channel="counter">
         <section class="plate a replica" aria-labelledby="replicaATitle">
           <div class="plate-kicker"><span><span class="num">A</span> / replica</span><span class="mono">id: a</span></div>
-          <h3 id="replicaATitle" style="font-size:1rem;margin-bottom:.2rem">Replica A</h3>
+          <div class="replica-head">
+            <h3 id="replicaATitle">Replica A</h3>
+            <span class="replica-flag" aria-hidden="true">unsynced edit</span>
+          </div>
+          <p class="replica-sub">Teal replica — local writes land here first.</p>
           <div class="replica-body" id="bodyA"></div>
         </section>
 
         <section class="spine" aria-label="Link and sync controls">
-          <h3>Link</h3>
+          <div class="spine-head">
+            <h3>Link control</h3>
+            <span class="link-led" id="linkLed"><i aria-hidden="true"></i><span>link up</span></span>
+          </div>
+          <div class="link-viz" aria-hidden="true">
+            <svg viewBox="0 0 220 64" role="presentation">
+              <path class="link-line base" d="M24 32H196"/>
+              <path class="link-line dash" d="M24 32H196"/>
+              <circle class="link-end a" cx="24" cy="32" r="5"/>
+              <circle class="link-end b" cx="196" cy="32" r="5"/>
+              <path class="link-diamond" d="M110 22 L120 32 110 42 100 32Z"/>
+              <circle class="link-packet pa" cx="24" cy="32" r="3"/>
+              <circle class="link-packet pb" cx="196" cy="32" r="3"/>
+              <text class="link-tag" x="24" y="55">A</text>
+              <text class="link-tag" x="196" y="55">B</text>
+            </svg>
+          </div>
           <div class="spine-status">
-            <span class="status-pill ok" id="labStatus"><i aria-hidden="true"></i><span>ready</span></span>
-            <span class="mono" id="syncNote" style="font-size:.6rem;color:var(--muted);line-height:1.5">Local edits stay on each side until sync.</span>
+            <span class="status-pill ok" id="labStatus" role="status" aria-live="polite"><i aria-hidden="true"></i><span>ready</span></span>
+            <span class="mono spine-note" id="syncNote">Local edits stay on each side until sync.</span>
           </div>
           <div class="spine-actions">
             <button class="btn small" type="button" id="syncBtn">Sync now</button>
             <button class="btn small ghost" type="button" id="linkBtn">Cut link</button>
             <button class="btn small ghost" type="button" id="resetBtn">Reset channel</button>
           </div>
-          <label class="toggle" for="reverseOrder">
-            <input id="reverseOrder" type="checkbox">
-            <span class="track" aria-hidden="true"></span>
-            <span>Reverse packet order</span>
-          </label>
-          <p class="mono" style="font-size:.58rem;color:var(--muted);line-height:1.55;margin:0">Cut the link, edit both sides, then reconnect to exchange all missed deltas in one state-vector step. With a reversed order, the second direction is delivered first.</p>
+          <div class="order-row">
+            <label class="toggle" for="reverseOrder">
+              <input id="reverseOrder" type="checkbox">
+              <span class="track" aria-hidden="true"></span>
+              <span>Reverse packet order</span>
+            </label>
+            <span class="order-readout" id="orderReadout">A to B first</span>
+          </div>
+          <p class="spine-hint">Cut the link, edit both sides, then reconnect to exchange all missed deltas in one state-vector step. With a reversed order, the second direction is delivered first.</p>
         </section>
 
         <section class="plate b replica" aria-labelledby="replicaBTitle">
           <div class="plate-kicker"><span><span class="num">B</span> / replica</span><span class="mono">id: b</span></div>
-          <h3 id="replicaBTitle" style="font-size:1rem;margin-bottom:.2rem">Replica B</h3>
+          <div class="replica-head">
+            <h3 id="replicaBTitle">Replica B</h3>
+            <span class="replica-flag" aria-hidden="true">unsynced edit</span>
+          </div>
+          <p class="replica-sub">Amber replica — independent local clock and slots.</p>
           <div class="replica-body" id="bodyB"></div>
         </section>
       </div>
 
       <div class="telemetry">
-        <section class="plate" aria-labelledby="vectorsTitle">
-          <h3 id="vectorsTitle">State vectors</h3>
-          <dl>
+        <section class="plate telemetry-card" aria-labelledby="vectorsTitle">
+          <div class="telemetry-head">
+            <h3 id="vectorsTitle">State vectors</h3>
+            <span class="tele-tag">live readout</span>
+          </div>
+          <dl class="vec-list">
             <dt>Replica A</dt>
             <dd id="vecA">—</dd>
             <dt>Replica B</dt>
@@ -134,13 +182,16 @@
             <dd id="convergeText">—</dd>
           </dl>
         </section>
-        <section class="plate" aria-labelledby="wireTitle">
-          <h3 id="wireTitle">Delta payload</h3>
-          <div class="hex-box" id="wireBox">No sync yet — edit either replica, then sync.</div>
+        <section class="plate telemetry-card" aria-labelledby="wireTitle">
+          <div class="telemetry-head">
+            <h3 id="wireTitle">Delta payload</h3>
+            <span class="tele-tag" id="wireMode">idle</span>
+          </div>
+          <div class="hex-box" id="wireBox" aria-live="polite">No sync yet — edit either replica, then sync.</div>
         </section>
       </div>
 
-      <div class="note" style="margin-top:1rem">Replica A and Replica B are two separate instances of each CRDT in the compiled module. The Document channel encodes real LEB128 deltas with <code>encode_delta</code> and applies them through <code>decode_delta</code>; the Text channel transfers real <code>delta_since</code> item lists. State-vector deltas are computed before delivery, so reversing the packet order does not change the converged state.</div>
+      <div class="note showcase-note">Replica A and Replica B are two separate instances of each CRDT in the compiled module. The Document channel encodes real LEB128 deltas with <code>encode_delta</code> and applies them through <code>decode_delta</code>; the Text channel transfers real <code>delta_since</code> item lists. Slot maxima, live tags, tombstones, and item counts are read back from the compiled structures. State-vector deltas are computed before delivery, so reversing the packet order does not change the converged state.</div>
     </div>
   </main>
 

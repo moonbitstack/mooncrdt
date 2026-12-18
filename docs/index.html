@@ -253,11 +253,17 @@
             <div class="hero-console" id="homeLab">
               <div class="console-side side-a">
                 <div class="console-tag"><i aria-hidden="true"></i>Replica A<span>id: a</span></div>
-                <div class="console-readout"><b id="homeAVal">0</b><span>local value</span></div>
+                <div class="console-readout">
+                  <b id="homeAVal">0</b>
+                  <span>local value</span>
+                  <em class="delta-pop" id="homeDeltaA" aria-hidden="true"></em>
+                </div>
                 <div class="console-meter" aria-hidden="true"><i id="homeMeterA"></i></div>
+                <div class="console-slots" id="homeSlotsA" aria-hidden="true"></div>
                 <div class="console-actions">
-                  <button class="mini-btn" type="button" data-home-act="a">+1</button>
-                  <button class="mini-btn" type="button" data-home-act="a3">+3</button>
+                  <button class="mini-btn" type="button" data-home-act="a" aria-label="Increment replica A by 1">+1</button>
+                  <button class="mini-btn" type="button" data-home-act="a3" aria-label="Increment replica A by 3">+3</button>
+                  <button class="mini-btn dec" type="button" data-home-act="adec" aria-label="Decrement replica A by 1">-1</button>
                 </div>
               </div>
               <div class="console-join">
@@ -265,19 +271,25 @@
                   <span>Join</span>
                   <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h10M8 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
                 </button>
-                <span class="status-pill diverged" id="homeStatus"><i aria-hidden="true"></i><span>loading engine</span></span>
+                <span class="status-pill diverged" id="homeStatus" role="status" aria-live="polite"><i aria-hidden="true"></i><span>loading engine</span></span>
               </div>
               <div class="console-side side-b">
                 <div class="console-tag"><i aria-hidden="true"></i>Replica B<span>id: b</span></div>
-                <div class="console-readout"><b id="homeBVal">0</b><span>local value</span></div>
+                <div class="console-readout">
+                  <b id="homeBVal">0</b>
+                  <span>local value</span>
+                  <em class="delta-pop" id="homeDeltaB" aria-hidden="true"></em>
+                </div>
                 <div class="console-meter" aria-hidden="true"><i id="homeMeterB"></i></div>
+                <div class="console-slots" id="homeSlotsB" aria-hidden="true"></div>
                 <div class="console-actions">
-                  <button class="mini-btn" type="button" data-home-act="b">+1</button>
-                  <button class="mini-btn" type="button" data-home-act="b3">+3</button>
+                  <button class="mini-btn" type="button" data-home-act="b" aria-label="Increment replica B by 1">+1</button>
+                  <button class="mini-btn" type="button" data-home-act="b3" aria-label="Increment replica B by 3">+3</button>
+                  <button class="mini-btn dec" type="button" data-home-act="bdec" aria-label="Decrement replica B by 1">-1</button>
                 </div>
               </div>
               <div class="console-foot">
-                <span id="homeNote">Two replicas, one join. Every value comes from the compiled library.</span>
+                <span id="homeNote" aria-live="polite">Two replicas, one join. Every value comes from the compiled library.</span>
                 <button class="reset-btn" id="homeReset" type="button">Reset specimen</button>
               </div>
             </div>
