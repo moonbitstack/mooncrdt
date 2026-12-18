@@ -569,18 +569,97 @@ fn elements_json(items : Array[String]) -> String {
 }
 
 ///|
+fn counter_json(c : @state.PNCounter) -> String {
+  let pos_a = c.pos.slots.get("a").unwrap_or(0UL)
+  let pos_b = c.pos.slots.get("b").unwrap_or(0UL)
+  let neg_a = c.neg.slots.get("a").unwrap_or(0UL)
+  let neg_b = c.neg.slots.get("b").unwrap_or(0UL)
+  let pos_slots = "{\"a\":" +
+    q(pos_a.to_string()) +
+    ",\"b\":" +
+    q(pos_b.to_string()) +
+    "}"
+  let neg_slots = "{\"a\":" +
+    q(neg_a.to_string()) +
+    ",\"b\":" +
+    q(neg_b.to_string()) +
+    "}"
+  "{\"value\":" +
+  q(c.value().to_string()) +
+  ",\"positive\":" +
+  q(c.pos.value().to_string()) +
+  ",\"negative\":" +
+  q(c.neg.value().to_string()) +
+  ",\"posSlots\":" +
+  pos_slots +
+  ",\"negSlots\":" +
+  neg_slots +
+  "}"
+}
+
+///|
+fn orset_json(s : @state.OrSet[String]) -> String {
+  let mut live_tags = 0
+  for _item, tags in s.adds {
+    for tag in tags {
+      if !s.tombstones.get(tag).unwrap_or(false) {
+        live_tags = live_tags + 1
+      }
+    }
+  }
+  let mut tombstones = 0
+  for _tag, dead in s.tombstones {
+    if dead {
+      tombstones = tombstones + 1
+    }
+  }
+  "{\"elements\":" +
+  elements_json(s.elements()) +
+  ",\"liveTags\":" +
+  q(live_tags.to_string()) +
+  ",\"tombstones\":" +
+  q(tombstones.to_string()) +
+  "}"
+}
+
+///|
+fn text_json(t : @text.YataText) -> String {
+  let mut deleted = 0
+  for item in t.items {
+    if item.deleted {
+      deleted = deleted + 1
+    }
+  }
+  let visible = t.to_string()
+  "{\"text\":" +
+  q(visible) +
+  ",\"visible\":" +
+  q(char_count(visible).to_string()) +
+  ",\"items\":" +
+  q(t.items.length().to_string()) +
+  ",\"deleted\":" +
+  q(deleted.to_string()) +
+  "}"
+}
+
+///|
 fn Session::state_a(self : Session, scenario : String) -> String {
   match scenario {
-    "counter" => "{\"value\":" + q(self.counter_a.value().to_string()) + "}"
+    "counter" => counter_json(self.counter_a)
     "register" =>
       "{\"value\":" +
       q(self.reg_a.get()) +
       ",\"hlc\":" +
       q(hlc_text(self.reg_a.hlc)) +
       "}"
-    "orset" => "{\"elements\":" + elements_json(self.set_a.elements()) + "}"
-    "doc" => "{\"fields\":" + doc_fields_json(self.doc_a) + "}"
-    "text" => "{\"text\":" + q(self.text_a.to_string()) + "}"
+    "orset" => orset_json(self.set_a)
+    "doc" =>
+      "{\"fields\":" +
+      doc_fields_json(self.doc_a) +
+      ",\"ops\":" +
+      q(self.doc_a.ops.length().to_string()) +
+      "}"
+    "text" => text_json(self.text_a)
     _ => "{}"
   }
 }
@@ -588,16 +667,21 @@ fn Session::state_a(self : Session, scenario : String) -> String {
 ///|
 fn Session::state_b(self : Session, scenario : String) -> String {
   match scenario {
-    "counter" => "{\"value\":" + q(self.counter_b.value().to_string()) + "}"
+    "counter" => counter_json(self.counter_b)
     "register" =>
       "{\"value\":" +
       q(self.reg_b.get()) +
       ",\"hlc\":" +
       q(hlc_text(self.reg_b.hlc)) +
       "}"
-    "orset" => "{\"elements\":" + elements_json(self.set_b.elements()) + "}"
-    "doc" => "{\"fields\":" + doc_fields_json(self.doc_b) + "}"
-    "text" => "{\"text\":" + q(self.text_b.to_string()) + "}"
+    "orset" => orset_json(self.set_b)
+    "doc" =>
+      "{\"fields\":" +
+      doc_fields_json(self.doc_b) +
+      ",\"ops\":" +
+      q(self.doc_b.ops.length().to_string()) +
+      "}"
+    "text" => text_json(self.text_b)
     _ => "{}"
   }
 }

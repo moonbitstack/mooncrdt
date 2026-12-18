@@ -28,6 +28,9 @@ async function main() {
   run("act|counter|b|dec|2");
   const counter = run("sync|counter|reverse");
   assert(counter.converged && counter.a.value === "1" && counter.b.value === "1", "counter did not converge to 1");
+  assert(counter.a.positive === "3" && counter.a.negative === "2", "counter slot totals missing");
+  assert(counter.a.posSlots && counter.a.posSlots.a === "3", "counter positive slot map missing");
+  assert(counter.b.negSlots && counter.b.negSlots.b === "2", "counter negative slot map missing");
 
   // Register picks the newer logical write.
   run("reset|register");
@@ -43,6 +46,7 @@ async function main() {
   run("act|orset|b|add|x");
   const orset = run("sync|orset|ordered");
   assert(orset.converged && orset.a.elements.includes("x") && orset.b.elements.includes("x"), "orset did not converge");
+  assert(orset.a.liveTags === "1" && orset.a.tombstones === "1", "orset tag and tombstone telemetry missing");
 
   // Document sync exposes real LEB128 bytes and converges in both orders.
   let docBytes = 0;
@@ -57,8 +61,9 @@ async function main() {
   assert(/^[0-9a-f]+$/.test(doc.sync.a2bHex), "doc sync must report lowercase hex bytes");
   const keys = doc.a.fields.map((field) => field.key);
   assert(keys.includes("title") && keys.includes("count"), "doc fields missing after sync");
-    assert(doc.a.fields.length === 2 && doc.b.fields.length === 2, "doc replicas differ after sync");
-    docBytes = doc.sync.a2bBytes;
+  assert(doc.a.fields.length === 2 && doc.b.fields.length === 2, "doc replicas differ after sync");
+  assert(doc.a.ops === "2" && doc.b.ops === "2", "doc operation counters missing");
+  docBytes = doc.sync.a2bBytes;
   }
 
   // Text deltas converge even when concurrent edits are applied in reverse order.
@@ -69,6 +74,7 @@ async function main() {
   assert(text.converged, "text did not converge");
   assert(text.a.text === text.b.text && text.a.text.length === 4, "text value is not merged");
   assert(text.vectorA.length === 2 && text.vectorB.length === 2, "text state vectors are incomplete");
+  assert(text.a.visible === "4" && text.a.items === "4" && text.a.deleted === "0", "text item telemetry missing");
 
   console.log(`engine smoke OK: counter=${counter.a.value}, doc=${docBytes}B, text=${JSON.stringify(text.a.text)}`);
 }
