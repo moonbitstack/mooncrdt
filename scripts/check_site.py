@@ -183,10 +183,13 @@ def check_logo() -> None:
     if "<rect" in text:
         fail("logo.svg must not use a rectangular container")
     paths = re.findall(r'<path\b[^>]*\bd="([^"]+)"', text)
-    if not any(" C" in d or "C" in d for d in paths):
-        fail("logo.svg should use smooth cubic curves")
+    rounded = 'stroke-linejoin="round"' in text
+    if not any("C" in d for d in paths) and not rounded:
+        fail("logo.svg should use smooth cubic curves or rounded joins")
     if "url(#strandA)" not in text or "url(#strandB)" not in text:
-        fail("logo.svg should carry both replica strands")
+        fail("logo.svg should carry both replica gradients")
+    if "url(#joinGrad)" not in text or 'mask="url(#joinAperture)"' not in text:
+        fail("logo.svg should fuse the replicas at a gradient join core with an aperture")
 
 
 def check_css() -> None:

@@ -1,31 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 96" role="img" aria-labelledby="logoTitle logoDesc">
   <title id="logoTitle">mooncrdt</title>
-  <desc id="logoDesc">Two loop ribbons, teal for replica A and amber for replica B, converge around a faceted diamond join node with a transparent diamond aperture.</desc>
+  <desc id="logoDesc">Two overlapping diamond lattice cells, teal for replica A and amber for replica B, fuse at a faceted gradient join core with a transparent diamond aperture.</desc>
   <defs>
-    <linearGradient id="strandA" x1="8" y1="48" x2="96" y2="48" gradientUnits="userSpaceOnUse">
+    <linearGradient id="strandA" x1="21" y1="48" x2="103" y2="48" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#0f766e"/>
-      <stop offset=".52" stop-color="#14b8a6"/>
-      <stop offset="1" stop-color="#7ff5e1"/>
+      <stop offset=".55" stop-color="#14b8a6"/>
+      <stop offset="1" stop-color="#2dd4bf"/>
     </linearGradient>
-    <linearGradient id="strandB" x1="96" y1="48" x2="184" y2="48" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ffe08a"/>
-      <stop offset=".45" stop-color="#f59e0b"/>
+    <linearGradient id="strandB" x1="89" y1="48" x2="171" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fbbf24"/>
+      <stop offset=".5" stop-color="#f59e0b"/>
       <stop offset="1" stop-color="#b45309"/>
     </linearGradient>
-    <linearGradient id="joinGrad" x1="74" y1="26" x2="118" y2="70" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#0f766e"/>
-      <stop offset=".48" stop-color="#14b8a6"/>
-      <stop offset=".52" stop-color="#f59e0b"/>
-      <stop offset="1" stop-color="#b45309"/>
+    <linearGradient id="joinGrad" x1="77" y1="67" x2="115" y2="29" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0d9488"/>
+      <stop offset=".32" stop-color="#2dd4bf"/>
+      <stop offset=".68" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#f59e0b"/>
     </linearGradient>
-    <mask id="aperture" maskUnits="userSpaceOnUse" x="0" y="0" width="192" height="96">
+    <mask id="joinAperture" maskUnits="userSpaceOnUse" x="0" y="0" width="192" height="96">
       <path d="M0 0H192V96H0Z" fill="#fff"/>
-      <path d="M96 38 L105 48 96 58 87 48Z" fill="#000"/>
+      <path d="M96 40 L104 48 96 56 88 48Z" fill="#000"/>
     </mask>
   </defs>
-  <g mask="url(#aperture)">
-    <path d="M93 38 C80 18 52 12 30 27 C7 42 9 70 32 80 C56 90 83 73 93 55" fill="none" stroke="url(#strandA)" stroke-width="11.5" stroke-linecap="round"/>
-    <path d="M99 58 C112 78 140 84 162 69 C185 54 183 26 160 16 C136 6 109 23 99 41" fill="none" stroke="url(#strandB)" stroke-width="11.5" stroke-linecap="round"/>
-    <path d="M96 26 L118 48 96 70 74 48Z" fill="url(#joinGrad)"/>
+  <g mask="url(#joinAperture)">
+    <path d="M62 7 L103 48 62 89 21 48Z" fill="none" stroke="url(#strandA)" stroke-width="11" stroke-linejoin="round"/>
+    <path d="M130 7 L171 48 130 89 89 48Z" fill="none" stroke="url(#strandB)" stroke-width="11" stroke-linejoin="round"/>
+    <path d="M96 29 L115 48 96 67 77 48Z" fill="url(#joinGrad)"/>
   </g>
 </svg>
