@@ -130,6 +130,12 @@
                     <stop offset=".55" stop-color="#f59e0b" stop-opacity=".1"/>
                     <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
                   </radialGradient>
+                  <linearGradient id="trunkEcho" x1="398" y1="220" x2="612" y2="184" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#fde68a" stop-opacity=".42"/>
+                    <stop offset=".45" stop-color="#fbbf24" stop-opacity=".18"/>
+                    <stop offset=".82" stop-color="#f59e0b" stop-opacity="0"/>
+                    <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+                  </linearGradient>
                 </defs>
                 <path class="beam a" d="M46 56.0 C148 62.6 276 183.9 398 220 C276 212.1 148 185.4 46 184.0 Z" fill="url(#beamA)"/>
                 <path class="beam b" d="M46 384.0 C148 377.4 276 256.1 398 220 C276 227.9 148 254.6 46 256.0 Z" fill="url(#beamB)"/>
@@ -187,11 +193,13 @@
                 </g>
                 <path class="hero-flow a" d="M46 107.2 C148 111.7 276 195.2 398 220"/>
                 <path class="hero-flow b" d="M46 332.8 C148 328.3 276 244.8 398 220"/>
-                <path class="trunk ghost g1" d="M398 220 C465 220 514 202 608 182"/>
-                <path class="trunk ghost g2" d="M398 220 C465 220 514 224 608 206"/>
-                <path class="trunk" d="M398 220 C465 220 514 204 608 186"/>
-                <path class="trunk-tip" d="M600 178 L612 185 602 194" fill="none"/>
-                <circle cx="398" cy="220" r="54" fill="url(#joinHalo)"/>
+                <g class="out-flow">
+                  <path class="trunk ghost g1" d="M398 220 C462 220 508 205 592 187"/>
+                  <path class="trunk ghost g2" d="M398 220 C464 220 514 225 588 213"/>
+                  <path class="trunk" d="M398 220 C465 220 514 204 608 186"/>
+                  <path class="trunk-tip" d="M606.9 180.9 L616 184.2 609.1 191.1" fill="none"/>
+                </g>
+                <circle class="join-halo" cx="398" cy="220" r="54" fill="url(#joinHalo)"/>
                 <circle class="join-orbit" cx="398" cy="220" r="27"/>
                 <circle class="join-orbit inner" cx="398" cy="220" r="17"/>
                 <path class="join-diamond" d="M398 203 L415 220 398 237 381 220Z" fill="url(#joinGrad)"/>
@@ -201,9 +209,9 @@
                   <text class="lbl muted" x="128" y="34">local state / id: a</text>
                   <text class="lbl b" x="46" y="426">REPLICA B</text>
                   <text class="lbl muted" x="128" y="426">local state / id: b</text>
-                  <text class="lbl join" x="420" y="198">JOIN NODE</text>
-                  <text class="lbl muted" x="420" y="258">max / state vector</text>
-                  <text class="lbl muted" x="532" y="214">PEER VIEW</text>
+                  <text class="lbl join" x="424" y="198">JOIN NODE</text>
+                  <text class="lbl muted" x="424" y="258">max / state vector</text>
+                  <text class="lbl muted peer-view" x="606" y="242" text-anchor="end">PEER VIEW</text>
                 </g>
                 <g class="art-ruler">
                   <path class="ruler-base" d="M46 402H606"/>
@@ -236,8 +244,6 @@
                   <path class="ruler-tick" d="M566 402V406"/>
                   <path class="ruler-tick" d="M586 402V406"/>
                   <path class="ruler-tick" d="M606 402V410"/>
-                  <text class="ruler-label" x="46" y="426">a</text>
-                  <text class="ruler-label" x="228" y="426">vv</text>
                   <text class="ruler-label" x="398" y="426">join</text>
                   <text class="ruler-label" x="606" y="426">peer</text>
                 </g>

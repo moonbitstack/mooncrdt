@@ -6233,3 +6233,141 @@ html[data-theme="dark"] .hero-plate {
     font-size: 0.58rem;
   }
 }
+
+/* ==========================================================================
+   Edition 4 — hero lattice readability and interaction state polish
+   ========================================================================== */
+
+.hero-art .trunk.ghost {
+  stroke: url(#trunkEcho);
+  stroke-width: 2.2;
+  opacity: 1;
+}
+
+.hero-art .trunk-tip {
+  stroke: #fef3c7;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hero-art .out-flow {
+  transition:
+    opacity 0.32s var(--ease),
+    filter 0.32s var(--ease);
+}
+
+.hero-art .join-halo {
+  transform-origin: 398px 220px;
+  transition: opacity 0.32s var(--ease);
+}
+
+.art-labels text {
+  font-size: 10px;
+  paint-order: stroke fill;
+  stroke: rgba(9, 22, 28, 0.9);
+  stroke-width: 2.6px;
+  stroke-linejoin: round;
+}
+
+.art-labels .lbl.muted {
+  font-size: 9px;
+  fill: #9ab5af;
+}
+
+.art-ruler .ruler-label {
+  font-size: 8.5px;
+  fill: #94afa9;
+  paint-order: stroke fill;
+  stroke: rgba(9, 22, 28, 0.9);
+  stroke-width: 2.4px;
+  stroke-linejoin: round;
+}
+
+.art-labels .lbl.peer-view {
+  fill: #9ab5af;
+  transition:
+    opacity 0.32s var(--ease),
+    fill 0.32s var(--ease);
+}
+
+.hero-plate.is-diverged .trunk {
+  opacity: 1;
+}
+
+.hero-plate.is-diverged .out-flow {
+  opacity: 0.34;
+  filter: saturate(0.62);
+}
+
+.hero-plate.is-diverged .join-halo {
+  opacity: 0.55;
+}
+
+.hero-plate.is-diverged .peer-view {
+  opacity: 0.62;
+  fill: #beb198;
+}
+
+.hero-plate.pulse-a .beam.a {
+  animation: beam-pulse-a 0.76s var(--ease);
+}
+
+.hero-plate.pulse-b .beam.b {
+  animation: beam-pulse-b 0.76s var(--ease);
+}
+
+@keyframes beam-pulse-a {
+  0% {
+    opacity: 0.58;
+  }
+  38% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes beam-pulse-b {
+  0% {
+    opacity: 0.58;
+  }
+  38% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.hero-plate.pulse-join .join-halo {
+  animation: halo-pulse 0.9s var(--ease);
+}
+
+@keyframes halo-pulse {
+  0% {
+    transform: scale(0.82);
+    opacity: 0.55;
+  }
+  38% {
+    transform: scale(1.14);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+}
+
+@keyframes trunk-flash {
+  0% {
+    filter: none;
+  }
+  35% {
+    filter: drop-shadow(0 0 9px rgba(253, 230, 138, 0.75));
+  }
+  100% {
+    filter: none;
+  }
+}
