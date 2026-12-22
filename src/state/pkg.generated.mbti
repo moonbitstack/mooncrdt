@@ -22,6 +22,27 @@ pub fn GCounter::value(Self) -> UInt64
 pub impl @spec.Crdt for GCounter
 
 #derive(Eq, @debug.Debug)
+pub struct LwwEntry[V] {
+  value : V?
+  hlc : @spec.Hlc
+}
+
+#derive(@debug.Debug)
+pub struct LwwMap[K, V] {
+  entries : Map[K, LwwEntry[V]]
+}
+pub fn[K : Eq + Hash, V] LwwMap::contains(Self[K, V], K) -> Bool
+pub fn[K : Eq + Hash, V] LwwMap::delete(Self[K, V], K, @spec.Hlc) -> Unit
+pub fn[K : Eq + Hash, V] LwwMap::get(Self[K, V], K) -> V?
+pub fn[K, V] LwwMap::keys(Self[K, V]) -> Array[K]
+pub fn[K, V] LwwMap::len(Self[K, V]) -> Int32
+pub fn[K : Eq + Hash, V] LwwMap::merge(Self[K, V], Self[K, V]) -> Self[K, V]
+pub fn[K : Eq + Hash, V] LwwMap::new() -> Self[K, V]
+pub fn[K : Eq + Hash, V] LwwMap::put(Self[K, V], K, V, @spec.Hlc) -> Unit
+pub impl[K : Eq + Hash, V : Eq] Eq for LwwMap[K, V]
+pub impl[K : Eq + Hash, V] @spec.Crdt for LwwMap[K, V]
+
+#derive(Eq, @debug.Debug)
 pub struct LwwRegister[T] {
   value : T
   hlc : @spec.Hlc

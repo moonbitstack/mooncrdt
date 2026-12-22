@@ -1,0 +1,54 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/mooncrdt/tree"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/mooncrdt/spec",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct MovableTree {
+  replica : @spec.ReplicaId
+  mut hlc : @spec.Hlc
+  log : Array[MoveOp]
+  parents : Map[String, TreeTarget]
+  metas : Map[String, String]
+}
+pub fn MovableTree::apply(Self, MoveOp) -> Unit
+pub fn MovableTree::children_of(Self, String?) -> Array[String]
+pub fn MovableTree::create(Self, String, parent? : String?, meta? : String, now_ms? : UInt64) -> MoveOp
+pub fn MovableTree::delete(Self, String, now_ms? : UInt64) -> MoveOp
+pub fn MovableTree::is_acyclic(Self) -> Bool
+pub fn MovableTree::is_alive(Self, String) -> Bool
+pub fn MovableTree::is_ancestor(Self, String, String) -> Bool
+pub fn MovableTree::merge(Self, Self) -> Self
+pub fn MovableTree::meta_of(Self, String) -> String?
+pub fn MovableTree::move_node(Self, String, String?, now_ms? : UInt64) -> MoveOp
+pub fn MovableTree::new(@spec.ReplicaId) -> Self
+pub fn MovableTree::ops(Self) -> Array[MoveOp]
+pub fn MovableTree::parent_of(Self, String) -> TreeTarget?
+pub impl @spec.Crdt for MovableTree
+
+#derive(Eq, @debug.Debug)
+pub struct MoveOp {
+  ts : @spec.Hlc
+  node : String
+  target : TreeTarget
+  meta : String?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TreeTarget {
+  Root
+  Parent(String)
+  Trash
+}
+
+// Type aliases
+
+// Traits

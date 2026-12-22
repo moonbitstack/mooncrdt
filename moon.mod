@@ -1,6 +1,6 @@
 name = "moonbitstack/mooncrdt"
 
-version = "0.1.2"
+version = "0.2.0"
 
 readme = "README.md"
 
@@ -18,20 +18,29 @@ keywords = [
   "state-vector",
   "version-vector",
   "delta-sync",
+  "merkle-sync",
+  "awareness",
   "leb128",
+  "rle",
   "hlc",
   "gcounter",
   "pncounter",
   "lww-register",
+  "lww-map",
   "or-set",
+  "movable-tree",
+  "undo-manager",
+  "rich-text",
   "yata",
   "json",
   "text",
   "automerge",
   "yjs",
+  "loro",
+  "diamond-types",
 ]
 
-description = "Join-semilattice CRDTs (GCounter, PNCounter, LWW/MV registers, OR-Set, Automerge-style DocCrdt, Yjs-style YATA text) with state-vector delta sync."
+description = "Join-semilattice CRDTs (counters, registers, OR-Set, LWW-Map, cycle-free MovableTree, DocCrdt with compact sync, YATA text with marks and UndoManager, Awareness, Merkle digest sync)."
 
 source = "src"
 

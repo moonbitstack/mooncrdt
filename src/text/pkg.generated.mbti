@@ -7,8 +7,15 @@ import {
 }
 
 // Values
+pub fn decode_update(BytesView) -> Array[YataItem] raise TextDecodeError
+
+pub fn encode_update(Array[YataItem]) -> Bytes
 
 // Errors
+#derive(Eq, @debug.Debug)
+pub suberror TextDecodeError {
+  MalformedUpdate(String)
+}
 
 // Types and methods
 #derive(Compare, Eq, Hash, @debug.Debug)
@@ -16,6 +23,44 @@ pub struct ItemId {
   replica : @spec.ReplicaId
   seq : UInt64
 }
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TextChange {
+  Insert(ItemId, String)
+  Delete(ItemId, String)
+}
+
+#derive(Eq, @debug.Debug)
+pub struct TextMark {
+  id : ItemId
+  start : ItemId
+  end : ItemId
+  attr : String
+  value : String
+}
+
+#derive(Eq, @debug.Debug)
+pub struct UndoEntry {
+  origin : String
+  changes : Array[TextChange]
+}
+
+#derive(Eq, @debug.Debug)
+pub struct UndoManager {
+  origin : String
+  undo_stack : Array[UndoEntry]
+  redo_stack : Array[UndoEntry]
+}
+pub fn UndoManager::can_redo(Self) -> Bool
+pub fn UndoManager::can_undo(Self) -> Bool
+pub fn UndoManager::delete(Self, YataText, Int32, Int32, origin? : String) -> Unit
+pub fn UndoManager::insert(Self, YataText, Int32, String, origin? : String) -> Unit
+pub fn UndoManager::new(String) -> Self
+pub fn UndoManager::record_remote(Self, YataText, Array[YataItem]) -> Unit
+pub fn UndoManager::redo(Self, YataText) -> Bool
+pub fn UndoManager::redo_depth(Self) -> Int32
+pub fn UndoManager::undo(Self, YataText) -> Bool
+pub fn UndoManager::undo_depth(Self) -> Int32
 
 #derive(Eq, @debug.Debug)
 pub struct YataItem {
@@ -31,12 +76,16 @@ pub struct YataText {
   replica : @spec.ReplicaId
   vv : @spec.VersionVector
   items : Array[YataItem]
+  marks : Array[TextMark]
 }
 pub fn YataText::apply_delta(Self, Array[YataItem]) -> Unit
 pub fn YataText::delete(Self, Int32, Int32) -> Unit
 pub fn YataText::delta_since(Self, @spec.VersionVector) -> Array[YataItem]
+pub fn YataText::format(Self, Int32, Int32, String, String) -> TextMark?
 pub fn YataText::insert(Self, Int32, String) -> Unit
 pub fn YataText::integrate(Self, YataItem) -> Unit
+pub fn YataText::integrate_mark(Self, TextMark) -> Unit
+pub fn YataText::marks_at(Self, Int32) -> Array[(String, String)]
 pub fn YataText::merge(Self, Self) -> Unit
 pub fn YataText::new(@spec.ReplicaId) -> Self
 pub fn YataText::state_vector(Self) -> @spec.VersionVector

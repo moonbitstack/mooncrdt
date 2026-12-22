@@ -3,4 +3,6 @@ import {
   "moonbitstack/mooncrdt/state",
   "moonbitstack/mooncrdt/doc",
   "moonbitstack/mooncrdt/text",
+  "moonbitstack/mooncrdt/tree",
+  "moonbitstack/mooncrdt/sync",
 }

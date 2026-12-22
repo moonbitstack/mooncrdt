@@ -22,6 +22,8 @@ PACKAGE_ORDER = [
     "moonbitstack/mooncrdt/state",
     "moonbitstack/mooncrdt/doc",
     "moonbitstack/mooncrdt/text",
+    "moonbitstack/mooncrdt/tree",
+    "moonbitstack/mooncrdt/sync",
     "moonbitstack/mooncrdt/laws",
 ]
 PACKAGE_INFO = {
@@ -43,11 +45,19 @@ PACKAGE_INFO = {
     ),
     "moonbitstack/mooncrdt/text": (
         "mooncrdt/text",
-        "Collaborative text sequence with deterministic integration, tombstones, and state-vector deltas.",
+        "Collaborative text sequence with deterministic integration, marks, run-length updates, and origin-filtered undo.",
+    ),
+    "moonbitstack/mooncrdt/tree": (
+        "mooncrdt/tree",
+        "Cycle-free movable tree CRDT using total-order log replay to reject concurrent cycles.",
+    ),
+    "moonbitstack/mooncrdt/sync": (
+        "mooncrdt/sync",
+        "Ephemeral awareness presence table with expiry and Merkle-style digest sync helpers.",
     ),
     "moonbitstack/mooncrdt/laws": (
         "mooncrdt/laws",
-        "Small proof obligations for counter join laws, Lamport monotonicity, and deterministic LWW tie-breaking.",
+        "Proof obligations for counter join laws, clock monotonicity, LWW tie-breaking, tree cycle guards, undo bounds, and awareness clocks.",
     ),
 }
 

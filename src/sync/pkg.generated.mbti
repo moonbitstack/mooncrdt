@@ -1,0 +1,56 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/mooncrdt/sync"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/mooncrdt/spec",
+}
+
+// Values
+pub fn diff_digests(MerkleDigest, MerkleDigest) -> Array[String]
+
+pub fn digest_vector(@spec.VersionVector) -> MerkleDigest
+
+pub fn missing_ranges(@spec.VersionVector, @spec.VersionVector) -> Array[(String, UInt64, UInt64)]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct Awareness {
+  states : Map[String, PeerState]
+}
+pub fn Awareness::active(Self) -> Array[PeerState]
+pub fn Awareness::apply(Self, PeerState) -> Bool
+pub fn Awareness::get(Self, @spec.ReplicaId) -> PeerState?
+pub fn Awareness::merge(Self, Self) -> Self
+pub fn Awareness::new() -> Self
+pub fn Awareness::prune_expired(Self, UInt64, UInt64) -> Array[@spec.ReplicaId]
+pub fn Awareness::remove(Self, @spec.ReplicaId) -> Unit
+pub fn Awareness::set_local(Self, @spec.ReplicaId, String, UInt64) -> PeerState
+pub impl @spec.Crdt for Awareness
+
+#derive(Eq, @debug.Debug)
+pub struct DigestBucket {
+  prefix : String
+  hash : UInt64
+  count : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub struct MerkleDigest {
+  root : UInt64
+  buckets : Array[DigestBucket]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PeerState {
+  replica : @spec.ReplicaId
+  clock : UInt64
+  updated_ms : UInt64
+  payload : String
+}
+
+// Type aliases
+
+// Traits

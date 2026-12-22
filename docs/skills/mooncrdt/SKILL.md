@@ -1,6 +1,6 @@
 ---
 name: mooncrdt
-description: Join-semilattice CRDTs (counters, registers, OR-Set, document deltas, collaborative text) with state-vector sync in MoonBit.
+description: Join-semilattice CRDTs (counters, registers, OR-Set, LWW-Map, cycle-free movable tree, document deltas, rich-text marks, undo manager, awareness, Merkle digest sync) in MoonBit.
 ---
 
 # mooncrdt
@@ -14,7 +14,7 @@ Use `@mooncrdt` when replicas edit local state offline and must converge after e
 moon add moonbitstack/mooncrdt
 ```
 
-Factory functions live in the root package. Subpackages `mooncrdt/spec`, `mooncrdt/state`, `mooncrdt/doc`, `mooncrdt/text`, and `mooncrdt/laws` are imported through their package names when you reference them with `@spec`, `@state`, `@doc`, `@text`, or `@laws`.
+Factory functions live in the root package. Subpackages `mooncrdt/spec`, `mooncrdt/state`, `mooncrdt/doc`, `mooncrdt/text`, `mooncrdt/tree`, `mooncrdt/sync`, and `mooncrdt/laws` are imported through their package names when you reference them with `@spec`, `@state`, `@doc`, `@text`, `@tree`, `@sync`, or `@laws`.
 
 ## Common tasks
 

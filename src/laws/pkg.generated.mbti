@@ -2,6 +2,8 @@
 package "moonbitstack/mooncrdt/laws"
 
 // Values
+pub fn law_awareness_clock_monotone(Int32, Int32) -> Bool
+
 pub fn law_gcounter_assoc(Int32, Int32, Int32) -> Bool
 
 pub fn law_gcounter_comm(Int32, Int32) -> Bool
@@ -11,6 +13,10 @@ pub fn law_gcounter_idem(Int32) -> Bool
 pub fn law_lamport_monotone(Int32, Int32) -> Bool
 
 pub fn law_lww_tie_break(Int32, Int32) -> Bool
+
+pub fn law_tree_no_self_parent(Int32, Int32) -> Bool
+
+pub fn law_undo_depth_nonneg(Int32, Int32) -> Bool
 
 // Errors
 

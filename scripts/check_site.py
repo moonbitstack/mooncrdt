@@ -363,6 +363,8 @@ def check_api() -> None:
         "moonbitstack/mooncrdt/state",
         "moonbitstack/mooncrdt/doc",
         "moonbitstack/mooncrdt/text",
+        "moonbitstack/mooncrdt/tree",
+        "moonbitstack/mooncrdt/sync",
         "moonbitstack/mooncrdt/laws",
     ):
         if f"<code>{pkg}</code>" not in api:

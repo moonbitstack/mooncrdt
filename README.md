@@ -33,18 +33,20 @@ test "readme_quick_start" {
 moon add moonbitstack/mooncrdt
 ```
 
-The module has six packages: `mooncrdt`, `mooncrdt/spec`, `mooncrdt/state`, `mooncrdt/doc`, `mooncrdt/text`, and `mooncrdt/laws`. It compiles to wasm, wasm-gc, js, and native from one dependency set.
+The module has eight packages: `mooncrdt`, `mooncrdt/spec`, `mooncrdt/state`, `mooncrdt/doc`, `mooncrdt/text`, `mooncrdt/tree`, `mooncrdt/sync`, and `mooncrdt/laws`. It compiles to wasm, wasm-gc, js, and native from one dependency set.
 
 ## What Is Inside
 
 | Package | Purpose | Key entries |
 |:--|:--|:--|
-| `mooncrdt` | Factories for replicas, counters, sets, documents, and text | `replica`, `gcounter`, `pncounter`, `orset`, `doc`, `text` |
+| `mooncrdt` | Factories for replicas, counters, sets, maps, trees, documents, text, undo, and awareness | `replica`, `gcounter`, `pncounter`, `orset`, `lwwmap`, `tree`, `doc`, `text`, `undo`, `awareness` |
 | `mooncrdt/spec` | Causal metadata and the merge trait | `ReplicaId`, `LamportClock`, `Hlc`, `VersionVector`, `Crdt` |
-| `mooncrdt/state` | State-based CRDT values | `GCounter`, `PNCounter`, `LwwRegister`, `MvRegister`, `OrSet` |
-| `mooncrdt/doc` | Document CRDT and binary delta codec | `DocCrdt`, `DocValue`, `DocOp`, `encode_delta`, `decode_delta` |
-| `mooncrdt/text` | Sequence CRDT for text | `YataText`, `YataItem`, `ItemId` |
-| `mooncrdt/laws` | Checked join and clock laws | `law_gcounter_comm`, `law_lamport_monotone`, `law_lww_tie_break` |
+| `mooncrdt/state` | State-based CRDT values | `GCounter`, `PNCounter`, `LwwRegister`, `MvRegister`, `OrSet`, `LwwMap` |
+| `mooncrdt/doc` | Document CRDT, compaction, events, and binary delta codecs | `DocCrdt`, `DocValue`, `DocOp`, `DocEvent`, `encode_delta`, `decode_delta`, `encode_compact`, `decode_compact` |
+| `mooncrdt/text` | Sequence CRDT for text, marks, RLE updates, and undo | `YataText`, `YataItem`, `ItemId`, `TextMark`, `UndoManager`, `encode_update`, `decode_update` |
+| `mooncrdt/tree` | Cycle-free movable tree CRDT | `MovableTree`, `MoveOp`, `TreeTarget` |
+| `mooncrdt/sync` | Ephemeral awareness and Merkle-style digest sync | `Awareness`, `PeerState`, `MerkleDigest`, `digest_vector`, `diff_digests`, `missing_ranges` |
+| `mooncrdt/laws` | Checked join, clock, tree, undo, and awareness laws | `law_gcounter_comm`, `law_lamport_monotone`, `law_lww_tie_break`, `law_tree_no_self_parent`, `law_undo_depth_nonneg`, `law_awareness_clock_monotone` |
 
 ## Replicated State
 

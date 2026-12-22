@@ -5,13 +5,19 @@ import {
   "moonbitstack/mooncrdt/doc",
   "moonbitstack/mooncrdt/spec",
   "moonbitstack/mooncrdt/state",
+  "moonbitstack/mooncrdt/sync",
   "moonbitstack/mooncrdt/text",
+  "moonbitstack/mooncrdt/tree",
 }
 
 // Values
+pub fn awareness() -> @sync.Awareness
+
 pub fn doc(String) -> @doc.DocCrdt
 
 pub fn gcounter() -> @state.GCounter
+
+pub fn[K : Eq + Hash, V] lwwmap() -> @state.LwwMap[K, V]
 
 pub fn[T : Eq + Hash] orset() -> @state.OrSet[T]
 
@@ -20,6 +26,10 @@ pub fn pncounter() -> @state.PNCounter
 pub fn replica(String) -> @spec.ReplicaId
 
 pub fn text(String) -> @text.YataText
+
+pub fn tree(String) -> @tree.MovableTree
+
+pub fn undo(String) -> @text.UndoManager
 
 // Errors
 

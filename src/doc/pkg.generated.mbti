@@ -7,7 +7,11 @@ import {
 }
 
 // Values
+pub fn decode_compact(BytesView) -> Array[DocOp] raise DocDecodeError
+
 pub fn decode_delta(BytesView) -> Array[DocOp] raise DocDecodeError
+
+pub fn encode_compact(Array[DocOp]) -> Bytes
 
 pub fn encode_delta(Array[DocOp]) -> Bytes
 
@@ -27,13 +31,25 @@ pub struct DocCrdt {
   ops : Array[DocOp]
 }
 pub fn DocCrdt::apply_delta(Self, Array[DocOp]) -> Unit
+pub fn DocCrdt::apply_delta_events(Self, Array[DocOp]) -> Array[DocEvent]
+pub fn DocCrdt::compact(Self, @spec.VersionVector) -> Int32
 pub fn DocCrdt::delete(Self, String, now_ms? : UInt64) -> Unit
 pub fn DocCrdt::delta_since(Self, @spec.VersionVector) -> Array[DocOp]
 pub fn DocCrdt::get(Self, String) -> DocValue?
+pub fn DocCrdt::keys(Self) -> Array[String]
 pub fn DocCrdt::merge(Self, Self) -> Unit
 pub fn DocCrdt::new(@spec.ReplicaId) -> Self
+pub fn DocCrdt::op_count(Self) -> Int32
 pub fn DocCrdt::put(Self, String, DocValue, now_ms? : UInt64) -> Unit
 pub fn DocCrdt::state_vector(Self) -> @spec.VersionVector
+
+#derive(Eq, @debug.Debug)
+pub struct DocEvent {
+  key : String
+  old_value : DocValue?
+  new_value : DocValue?
+  hlc : @spec.Hlc
+}
 
 #derive(Eq, @debug.Debug)
 pub struct DocOp {
