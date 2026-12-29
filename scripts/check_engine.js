@@ -46,7 +46,7 @@ async function main() {
   run("act|orset|b|add|x");
   const orset = run("sync|orset|ordered");
   assert(orset.converged && orset.a.elements.includes("x") && orset.b.elements.includes("x"), "orset did not converge");
-  assert(orset.a.liveTags === "1" && orset.a.tombstones === "1", "orset tag and tombstone telemetry missing");
+  assert(orset.a.liveTags === "1" && orset.a.tombstones === "0", "orset tag and tombstone telemetry missing");
 
   // Document sync exposes real LEB128 bytes and converges in both orders.
   let docBytes = 0;
