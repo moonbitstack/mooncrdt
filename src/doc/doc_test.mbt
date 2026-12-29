@@ -118,7 +118,7 @@ test "doc_decode_rejects_malformed_wire" {
   fn rejects(bytes : Bytes) -> Bool {
     match (Ok(@doc.decode_delta(bytes[:])) catch { e => Err(e) }) {
       Ok(_) => false
-      Err(@doc.MalformedDelta(_)) => true
+      Err(@doc.MalformedDelta(_)) | Err(@doc.LimitExceeded(_)) => true
     }
   }
   assert_true(rejects(b""))
@@ -126,8 +126,8 @@ test "doc_decode_rejects_malformed_wire" {
   assert_true(rejects(b"\x01\x05"))
   // one op without the value tag
   assert_true(rejects(bytes_of([1, 0, 1, 97, 0, 0, 0])))
-  // unknown value tag 9
-  assert_true(rejects(bytes_of([1, 0, 1, 97, 0, 0, 0, 9])))
+  // unknown value tag 99
+  assert_true(rejects(bytes_of([1, 0, 1, 97, 0, 0, 0, 99])))
   // bool tag without payload
   assert_true(rejects(bytes_of([1, 0, 1, 97, 0, 0, 0, 2])))
   // int tag with truncated LEB128 continuation

@@ -11,6 +11,15 @@ import {
 // Errors
 
 // Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub struct FracPos {
+  digits : Array[Int32]
+}
+pub fn FracPos::between(Self?, Self?, tie? : String) -> Self
+pub fn FracPos::from_digits(Array[Int32]) -> Self
+pub fn FracPos::initial() -> Self
+pub fn FracPos::to_string(Self) -> String
+
 #derive(Eq, @debug.Debug)
 pub struct MovableTree {
   replica : @spec.ReplicaId
@@ -18,6 +27,7 @@ pub struct MovableTree {
   log : Array[MoveOp]
   parents : Map[String, TreeTarget]
   metas : Map[String, String]
+  orders : Map[String, FracPos]
 }
 pub fn MovableTree::apply(Self, MoveOp) -> Unit
 pub fn MovableTree::children_of(Self, String?) -> Array[String]
@@ -28,10 +38,14 @@ pub fn MovableTree::is_alive(Self, String) -> Bool
 pub fn MovableTree::is_ancestor(Self, String, String) -> Bool
 pub fn MovableTree::merge(Self, Self) -> Self
 pub fn MovableTree::meta_of(Self, String) -> String?
+pub fn MovableTree::move_after(Self, String, String?, String, now_ms? : UInt64) -> MoveOp
+pub fn MovableTree::move_at(Self, String, String?, Int32, now_ms? : UInt64) -> MoveOp
+pub fn MovableTree::move_before(Self, String, String?, String, now_ms? : UInt64) -> MoveOp
 pub fn MovableTree::move_node(Self, String, String?, now_ms? : UInt64) -> MoveOp
 pub fn MovableTree::new(@spec.ReplicaId) -> Self
 pub fn MovableTree::ops(Self) -> Array[MoveOp]
 pub fn MovableTree::parent_of(Self, String) -> TreeTarget?
+pub fn MovableTree::pos_of(Self, String) -> FracPos?
 pub impl @spec.Crdt for MovableTree
 
 #derive(Eq, @debug.Debug)

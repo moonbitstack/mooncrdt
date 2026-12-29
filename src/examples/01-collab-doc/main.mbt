@@ -5,7 +5,7 @@ fn main {
   d1.put("note", @doc.DocValue::Str("sync"), now_ms=100UL)
   let bytes = @doc.encode_delta(d1.delta_since(d2.state_vector()))
   d2.apply_delta(@doc.decode_delta(bytes[:])) catch {
-    MalformedDelta(msg) => {
+    MalformedDelta(msg) | LimitExceeded(msg) => {
       println("decode error: \{msg}")
       return
     }

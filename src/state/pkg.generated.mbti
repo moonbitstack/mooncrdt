@@ -31,9 +31,12 @@ pub struct LwwEntry[V] {
 pub struct LwwMap[K, V] {
   entries : Map[K, LwwEntry[V]]
 }
+pub fn[K : Eq + Hash, V] LwwMap::compact_tombstones(Self[K, V], @spec.VersionVector) -> Int32
 pub fn[K : Eq + Hash, V] LwwMap::contains(Self[K, V], K) -> Bool
 pub fn[K : Eq + Hash, V] LwwMap::delete(Self[K, V], K, @spec.Hlc) -> Unit
+#alias("_[_]")
 pub fn[K : Eq + Hash, V] LwwMap::get(Self[K, V], K) -> V?
+pub fn[K : Eq + Hash, V] LwwMap::iter2(Self[K, V]) -> Iter2[K, V]
 pub fn[K, V] LwwMap::keys(Self[K, V]) -> Array[K]
 pub fn[K, V] LwwMap::len(Self[K, V]) -> Int32
 pub fn[K : Eq + Hash, V] LwwMap::merge(Self[K, V], Self[K, V]) -> Self[K, V]
@@ -69,21 +72,40 @@ pub fn[T] MvRegister::set(Self[T], T, @spec.ReplicaId) -> Self[T]
 pub fn[T] MvRegister::values(Self[T]) -> Array[T]
 
 #derive(@debug.Debug)
+pub struct OrMap[K, V] {
+  entries : Map[K, V]
+  dots : Map[K, Array[@spec.Dot]]
+  ctx : @spec.DotContext
+}
+pub fn[K : Eq + Hash, V] OrMap::contains(Self[K, V], K) -> Bool
+#alias("_[_]")
+pub fn[K : Eq + Hash, V] OrMap::get(Self[K, V], K) -> V?
+pub fn[K, V] OrMap::keys(Self[K, V]) -> Array[K]
+pub fn[K, V] OrMap::len(Self[K, V]) -> Int32
+pub fn[K : Eq + Hash, V : @spec.Crdt] OrMap::merge(Self[K, V], Self[K, V]) -> Self[K, V]
+pub fn[K : Eq + Hash, V] OrMap::new() -> Self[K, V]
+pub fn[K : Eq + Hash, V : @spec.Crdt] OrMap::put(Self[K, V], @spec.ReplicaId, K, V) -> Unit
+pub fn[K : Eq + Hash, V] OrMap::remove(Self[K, V], K) -> Unit
+pub impl[K : Eq + Hash, V : @spec.Crdt] @spec.Crdt for OrMap[K, V]
+
+#derive(@debug.Debug)
 pub struct OrSet[T] {
-  adds : Map[T, Array[OrTag]]
-  tombstones : Map[OrTag, Bool]
-  mut next_seq : UInt64
+  adds : Map[T, Array[@spec.Dot]]
+  ctx : @spec.DotContext
 }
 pub fn[T : Eq + Hash] OrSet::add(Self[T], @spec.ReplicaId, T) -> Unit
 pub fn[T : Eq + Hash] OrSet::contains(Self[T], T) -> Bool
-pub fn[T : Eq + Hash] OrSet::elements(Self[T]) -> Array[T]
+pub fn[T] OrSet::context(Self[T]) -> @spec.DotContext
+pub fn[T] OrSet::elements(Self[T]) -> Array[T]
+pub fn[T] OrSet::iter(Self[T]) -> Iter[T]
+pub fn[T] OrSet::len(Self[T]) -> Int32
 pub fn[T : Eq + Hash] OrSet::merge(Self[T], Self[T]) -> Self[T]
 pub fn[T : Eq + Hash] OrSet::new() -> Self[T]
 pub fn[T : Eq + Hash] OrSet::remove(Self[T], T) -> Unit
 pub impl[T : Eq + Hash] @spec.Crdt for OrSet[T]
 
 #derive(Compare, Eq, Hash, @debug.Debug)
-pub struct OrTag {
+pub(all) struct OrTag {
   replica : String
   seq : UInt64
 }
@@ -99,6 +121,57 @@ pub fn PNCounter::merge(Self, Self) -> Self
 pub fn PNCounter::new() -> Self
 pub fn PNCounter::value(Self) -> Int64
 pub impl @spec.Crdt for PNCounter
+
+#derive(Eq, @debug.Debug)
+pub struct Rga[T] {
+  replica : @spec.ReplicaId
+  vv : @spec.VersionVector
+  items : Array[RgaItem[T]]
+}
+pub fn[T] Rga::apply_delta(Self[T], Array[RgaItem[T]]) -> Unit
+pub fn[T] Rga::delete_at(Self[T], Int32) -> Bool
+pub fn[T] Rga::delta_since(Self[T], @spec.VersionVector) -> Array[RgaItem[T]]
+#alias("_[_]")
+pub fn[T] Rga::get(Self[T], Int32) -> T?
+pub fn[T] Rga::insert_at(Self[T], Int32, T) -> RgaId
+pub fn[T] Rga::integrate(Self[T], RgaItem[T]) -> Unit
+pub fn[T] Rga::iter(Self[T]) -> Iter[T]
+pub fn[T] Rga::len(Self[T]) -> Int32
+pub fn[T] Rga::merge(Self[T], Self[T]) -> Self[T]
+pub fn[T] Rga::new(@spec.ReplicaId) -> Self[T]
+pub fn[T] Rga::state_vector(Self[T]) -> @spec.VersionVector
+pub fn[T] Rga::to_array(Self[T]) -> Array[T]
+pub impl[T] @spec.Crdt for Rga[T]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub struct RgaId {
+  replica : @spec.ReplicaId
+  seq : UInt64
+}
+
+#derive(Eq, @debug.Debug)
+pub struct RgaItem[T] {
+  id : RgaId
+  origin : RgaId?
+  value : T
+  mut deleted : Bool
+}
+
+#derive(@debug.Debug)
+pub struct RwSet[T] {
+  adds : Map[T, Array[@spec.Dot]]
+  rems : Map[T, Array[@spec.Dot]]
+  ctx : @spec.DotContext
+}
+pub fn[T : Eq + Hash] RwSet::add(Self[T], @spec.ReplicaId, T) -> Unit
+pub fn[T : Eq + Hash] RwSet::contains(Self[T], T) -> Bool
+pub fn[T : Eq + Hash] RwSet::elements(Self[T]) -> Array[T]
+pub fn[T : Eq + Hash] RwSet::iter(Self[T]) -> Iter[T]
+pub fn[T : Eq + Hash] RwSet::len(Self[T]) -> Int32
+pub fn[T : Eq + Hash] RwSet::merge(Self[T], Self[T]) -> Self[T]
+pub fn[T : Eq + Hash] RwSet::new() -> Self[T]
+pub fn[T : Eq + Hash] RwSet::remove(Self[T], @spec.ReplicaId, T) -> Unit
+pub impl[T : Eq + Hash] @spec.Crdt for RwSet[T]
 
 // Type aliases
 

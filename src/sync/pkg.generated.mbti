@@ -44,12 +44,69 @@ pub struct MerkleDigest {
 }
 
 #derive(Eq, @debug.Debug)
+pub struct MerkleTree {
+  branch : Int32
+  entries : Map[String, UInt64]
+}
+pub fn MerkleTree::diff_keys(Self, Self) -> Array[String]
+pub fn MerkleTree::insert(Self, String, UInt64) -> Unit
+pub fn MerkleTree::new(branch? : Int32) -> Self
+pub fn MerkleTree::remove(Self, String) -> Unit
+pub fn MerkleTree::root_hash(Self) -> UInt64
+
+#derive(Eq, @debug.Debug)
 pub(all) struct PeerState {
   replica : @spec.ReplicaId
   clock : UInt64
   updated_ms : UInt64
   payload : String
 }
+
+#derive(Eq, @debug.Debug)
+pub struct RibltDecoder {
+  local_keys : Array[UInt64]
+  symbols : Array[RibltSymbol]
+  remote_found : Array[UInt64]
+  local_found : Array[UInt64]
+}
+pub fn RibltDecoder::add_local(Self, UInt64) -> Unit
+pub fn RibltDecoder::add_symbol(Self, RibltSymbol) -> Unit
+pub fn RibltDecoder::is_decoded(Self) -> Bool
+pub fn RibltDecoder::local_only(Self) -> Array[UInt64]
+pub fn RibltDecoder::new() -> Self
+pub fn RibltDecoder::remote_only(Self) -> Array[UInt64]
+pub fn RibltDecoder::try_peel(Self) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub struct RibltEncoder {
+  keys : Array[UInt64]
+  mut next_idx : Int32
+}
+pub fn RibltEncoder::add_key(Self, UInt64) -> Unit
+pub fn RibltEncoder::encode_batch(Self, Int32) -> Array[RibltSymbol]
+pub fn RibltEncoder::new() -> Self
+pub fn RibltEncoder::next_symbol(Self) -> RibltSymbol
+
+#derive(Eq, @debug.Debug)
+pub struct RibltSymbol {
+  count : Int64
+  key_sum : UInt64
+  hash_sum : UInt64
+}
+
+#derive(Eq, @debug.Debug)
+pub struct SyncSession {
+  encoder : RibltEncoder
+  decoder : RibltDecoder
+  batch_size : Int32
+  mut synced : Bool
+}
+pub fn SyncSession::is_synced(Self) -> Bool
+pub fn SyncSession::local_missing(Self) -> Array[UInt64]
+pub fn SyncSession::new(Array[UInt64], batch_size? : Int32) -> Self
+pub fn SyncSession::next_symbols(Self) -> Array[RibltSymbol]
+pub fn SyncSession::receive_symbols(Self, Array[RibltSymbol]) -> Bool
+pub fn SyncSession::remote_missing(Self) -> Array[UInt64]
 
 // Type aliases
 

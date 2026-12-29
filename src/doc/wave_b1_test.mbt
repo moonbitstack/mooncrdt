@@ -21,7 +21,7 @@ test "doc_compact_wire_roundtrips_and_shrinks_repeated_keys" {
   assert_eq(back, ops)
   let bad = match (Ok(@doc.decode_compact(b"XXXX"[:])) catch { e => Err(e) }) {
     Ok(_) => false
-    Err(@doc.MalformedDelta(_)) => true
+    Err(@doc.MalformedDelta(_)) | Err(@doc.LimitExceeded(_)) => true
   }
   assert_true(bad)
 }

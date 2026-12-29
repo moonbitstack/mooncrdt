@@ -278,7 +278,7 @@ let step7_result = match (try Ok(@doc.decode_delta(step7_bad[:])) catch {
   e => Err(e)
 }) {
   Ok(_) => "decoded"
-  Err(@doc.MalformedDelta(message)) => message
+  Err(@doc.MalformedDelta(message)) | Err(@doc.LimitExceeded(message)) => message
 }
 println("bad delta: \{step7_result}")</pre>
           </figure>

@@ -15,15 +15,33 @@ pub fn awareness() -> @sync.Awareness
 
 pub fn doc(String) -> @doc.DocCrdt
 
+pub fn dot_context() -> @spec.DotContext
+
+pub fn egdoc(String) -> @text.EgDoc
+
+pub fn fugue(String) -> @text.FugueText
+
 pub fn gcounter() -> @state.GCounter
 
 pub fn[K : Eq + Hash, V] lwwmap() -> @state.LwwMap[K, V]
+
+pub fn merkle_tree(branch? : Int32) -> @sync.MerkleTree
+
+pub fn[K : Eq + Hash, V] ormap() -> @state.OrMap[K, V]
 
 pub fn[T : Eq + Hash] orset() -> @state.OrSet[T]
 
 pub fn pncounter() -> @state.PNCounter
 
 pub fn replica(String) -> @spec.ReplicaId
+
+pub fn[T] rga(String) -> @state.Rga[T]
+
+pub fn riblt_decoder() -> @sync.RibltDecoder
+
+pub fn riblt_encoder() -> @sync.RibltEncoder
+
+pub fn[T : Eq + Hash] rwset() -> @state.RwSet[T]
 
 pub fn text(String) -> @text.YataText
 

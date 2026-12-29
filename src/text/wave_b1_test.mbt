@@ -71,7 +71,7 @@ test "text_rle_update_roundtrips_and_compacts" {
   assert_eq(peer.to_string(), "aaaaaaaaaaaaaaaaaaaa")
   let bad = match (Ok(@text.decode_update(b"NOPE"[:])) catch { e => Err(e) }) {
     Ok(_) => false
-    Err(@text.MalformedUpdate(_)) => true
+    Err(@text.MalformedUpdate(_)) | Err(@text.LimitExceeded(_)) => true
   }
   assert_true(bad)
 }

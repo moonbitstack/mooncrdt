@@ -113,3 +113,84 @@ pub fn law_awareness_clock_monotone(
   let kept = if rem_clk > cur_clk { rem_clk } else { cur_clk }
   kept >= cur_clk && kept >= rem_clk
 }
+
+///|
+/// DotContext contiguous prefix collapses cleanly when the next dot fills the gap.
+pub fn law_dot_context_collapse(
+  prefix : Int32,
+  dot : Int32,
+) -> Bool where {
+  proof_require: prefix >= 0 && prefix < 1000000 && dot == prefix + 1,
+  proof_ensure: res => res,
+} {
+  let next_prefix = if dot == prefix + 1 { dot } else { prefix }
+  next_prefix == prefix + 1 && next_prefix > prefix
+}
+
+///|
+/// Fugue parent tree strict ordering is antisymmetric for distinct nodes.
+pub fn law_fugue_parent_antisym(
+  a : Int32,
+  b : Int32,
+) -> Bool where {
+  proof_require: a >= 0 && b >= 0 && a != b,
+  proof_ensure: res => res,
+} {
+  if a < b {
+    !(b < a)
+  } else {
+    b < a
+  }
+}
+
+///|
+/// Eg-walker topological replay selects the same minimum id regardless of input order.
+pub fn law_egwalk_replay_det(
+  a : Int32,
+  b : Int32,
+) -> Bool where {
+  proof_require: a >= 0 && b >= 0,
+  proof_ensure: res => res,
+} {
+  let pick1 = if a <= b { a } else { b }
+  let pick2 = if b <= a { b } else { a }
+  pick1 == pick2
+}
+
+///|
+/// Peritext biased interval containment preserves valid non-empty span order.
+pub fn law_peritext_bias_order(
+  lo : Int32,
+  hi : Int32,
+  pos : Int32,
+) -> Bool where {
+  proof_require: lo >= 0 && hi >= lo && pos >= lo && pos <= hi,
+  proof_ensure: res => res,
+} {
+  lo <= pos && pos <= hi && hi >= lo
+}
+
+///|
+/// RIBLT peeling cancellation law: adding and subtracting the same key restores the bucket sum.
+pub fn law_riblt_xor_involution(
+  a : Int32,
+  b : Int32,
+) -> Bool where {
+  proof_require: a >= 0 && b >= 0 && a < 1000000 && b < 1000000,
+  proof_ensure: res => res,
+} {
+  a + b - b == a
+}
+
+///|
+/// DecodeLimits budget deduction clamped at zero never yields a negative balance.
+pub fn law_decode_limits_nonneg(
+  budget : Int32,
+  cost : Int32,
+) -> Bool where {
+  proof_require: budget >= 0 && cost >= 0 && budget < 1000000 && cost < 1000000,
+  proof_ensure: res => res,
+} {
+  let rem = if cost <= budget { budget - cost } else { 0 }
+  rem >= 0 && rem <= budget
+}

@@ -543,8 +543,14 @@ fn doc_fields_json(d : @doc.DocCrdt) -> String {
         buf.write_string("\"bool\",\"value\":" + q(b.to_string()))
       Some(@doc.DocValue::Int(n)) =>
         buf.write_string("\"int\",\"value\":" + q(n.to_string()))
-      Some(@doc.DocValue::Str(s)) =>
+      Some(@doc.DocValue::Str(s)) | Some(@doc.DocValue::Text(s)) =>
         buf.write_string("\"str\",\"value\":" + q(s))
+      Some(@doc.DocValue::Float(f)) =>
+        buf.write_string("\"float\",\"value\":" + q(f.to_string()))
+      Some(@doc.DocValue::Counter(n)) =>
+        buf.write_string("\"counter\",\"value\":" + q(n.to_string()))
+      Some(other) =>
+        buf.write_string("\"json\",\"value\":" + q(other.to_json().stringify()))
       None => buf.write_string("\"absent\",\"value\":\"\"")
     }
     buf.write_string("}")
@@ -600,19 +606,10 @@ fn counter_json(c : @state.PNCounter) -> String {
 ///|
 fn orset_json(s : @state.OrSet[String]) -> String {
   let mut live_tags = 0
-  for _item, tags in s.adds {
-    for tag in tags {
-      if !s.tombstones.get(tag).unwrap_or(false) {
-        live_tags = live_tags + 1
-      }
-    }
+  for _item, dots in s.adds {
+    live_tags = live_tags + dots.length()
   }
-  let mut tombstones = 0
-  for _tag, dead in s.tombstones {
-    if dead {
-      tombstones = tombstones + 1
-    }
-  }
+  let tombstones = s.context().cloud_len()
   "{\"elements\":" +
   elements_json(s.elements()) +
   ",\"liveTags\":" +

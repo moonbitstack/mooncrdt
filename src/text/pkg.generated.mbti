@@ -7,7 +7,7 @@ import {
 }
 
 // Values
-pub fn decode_update(BytesView) -> Array[YataItem] raise TextDecodeError
+pub fn decode_update(BytesView, limits? : @spec.DecodeLimits) -> Array[YataItem] raise TextDecodeError
 
 pub fn encode_update(Array[YataItem]) -> Bytes
 
@@ -15,13 +15,119 @@ pub fn encode_update(Array[YataItem]) -> Bytes
 #derive(Eq, @debug.Debug)
 pub suberror TextDecodeError {
   MalformedUpdate(String)
+  LimitExceeded(String)
 }
 
 // Types and methods
 #derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) enum AnchorBias {
+  Before
+  After
+}
+
+#derive(Eq, @debug.Debug)
+pub struct EgDoc {
+  replica : @spec.ReplicaId
+  vv : @spec.VersionVector
+  graph : OpGraph
+  mut text : String
+}
+pub fn EgDoc::checkout(Self, Frontier) -> String
+pub fn EgDoc::delete(Self, Int32, Int32) -> EgOp
+pub fn EgDoc::diff(Self, Frontier, Frontier) -> Array[EgOp]
+pub fn EgDoc::frontier(Self) -> Frontier
+pub fn EgDoc::insert(Self, Int32, String) -> EgOp
+pub fn EgDoc::merge_ops(Self, Array[EgOp]) -> Unit
+pub fn EgDoc::new(@spec.ReplicaId) -> Self
+pub fn EgDoc::ops(Self) -> Array[EgOp]
+pub fn EgDoc::to_string(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub struct EgOp {
+  id : ItemId
+  parents : Array[ItemId]
+  pos : Int32
+  kind : EgOpKind
+  len : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum EgOpKind {
+  Ins(String)
+  Del
+}
+
+#derive(Eq, @debug.Debug)
+pub struct Frontier {
+  tips : Array[ItemId]
+}
+pub fn Frontier::new(Array[ItemId]) -> Self
+pub fn Frontier::tips(Self) -> Array[ItemId]
+
+#derive(Eq, @debug.Debug)
+pub struct FugueNode {
+  id : ItemId
+  parent : ItemId?
+  side : FugueSide
+  text : String
+  mut deleted : Bool
+}
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) enum FugueSide {
+  Left
+  Right
+}
+
+#derive(Eq, @debug.Debug)
+pub struct FugueText {
+  replica : @spec.ReplicaId
+  vv : @spec.VersionVector
+  nodes : Map[ItemId, FugueNode]
+  children : Map[ItemId, Array[ItemId]]
+  roots : Array[ItemId]
+}
+pub fn FugueText::apply_delta(Self, Array[FugueNode]) -> Unit
+pub fn FugueText::delete(Self, Int32, Int32) -> Unit
+pub fn FugueText::delta_since(Self, @spec.VersionVector) -> Array[FugueNode]
+pub fn FugueText::insert(Self, Int32, String) -> Unit
+pub fn FugueText::integrate(Self, FugueNode) -> Unit
+pub fn FugueText::len(Self) -> Int32
+pub fn FugueText::merge(Self, Self) -> Unit
+pub fn FugueText::new(@spec.ReplicaId) -> Self
+pub fn FugueText::state_vector(Self) -> @spec.VersionVector
+pub fn FugueText::to_string(Self) -> String
+
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub struct ItemId {
   replica : @spec.ReplicaId
   seq : UInt64
+}
+
+#derive(Eq, @debug.Debug)
+pub struct OpGraph {
+  ops : Map[ItemId, EgOp]
+  order : Array[ItemId]
+  tips : Array[ItemId]
+}
+pub fn OpGraph::add(Self, EgOp) -> Bool
+pub fn OpGraph::frontier(Self) -> Frontier
+pub fn OpGraph::len(Self) -> Int32
+pub fn OpGraph::new() -> Self
+pub fn OpGraph::subgraph_at(Self, Frontier) -> Array[EgOp]
+
+#derive(Eq, @debug.Debug)
+pub struct RelPos {
+  item : ItemId?
+  bias : AnchorBias
+}
+
+#derive(Eq, @debug.Debug)
+pub struct RichSpan {
+  start : Int32
+  end : Int32
+  text : String
+  attrs : Array[(String, String)]
 }
 
 #derive(Eq, @debug.Debug)
@@ -37,6 +143,9 @@ pub struct TextMark {
   end : ItemId
   attr : String
   value : String
+  start_bias : AnchorBias
+  end_bias : AnchorBias
+  removed : Bool
 }
 
 #derive(Eq, @debug.Debug)
@@ -77,19 +186,26 @@ pub struct YataText {
   vv : @spec.VersionVector
   items : Array[YataItem]
   marks : Array[TextMark]
+  blocks : Array[Int32]
 }
 pub fn YataText::apply_delta(Self, Array[YataItem]) -> Unit
 pub fn YataText::delete(Self, Int32, Int32) -> Unit
 pub fn YataText::delta_since(Self, @spec.VersionVector) -> Array[YataItem]
 pub fn YataText::format(Self, Int32, Int32, String, String) -> TextMark?
+pub fn YataText::format_biased(Self, Int32, Int32, String, String, start_bias? : AnchorBias, end_bias? : AnchorBias) -> TextMark?
 pub fn YataText::insert(Self, Int32, String) -> Unit
 pub fn YataText::integrate(Self, YataItem) -> Unit
 pub fn YataText::integrate_mark(Self, TextMark) -> Unit
 pub fn YataText::marks_at(Self, Int32) -> Array[(String, String)]
 pub fn YataText::merge(Self, Self) -> Unit
 pub fn YataText::new(@spec.ReplicaId) -> Self
+pub fn YataText::rel_pos_at(Self, Int32, bias? : AnchorBias) -> RelPos
+pub fn YataText::resolve_rel_pos(Self, RelPos) -> Int32
+pub fn YataText::rich_spans(Self) -> Array[RichSpan]
 pub fn YataText::state_vector(Self) -> @spec.VersionVector
 pub fn YataText::to_string(Self) -> String
+pub fn YataText::unformat(Self, Int32, Int32, String) -> TextMark?
+pub fn YataText::visible_len(Self) -> Int32
 
 // Type aliases
 

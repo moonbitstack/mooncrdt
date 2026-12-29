@@ -1,6 +1,6 @@
 name = "moonbitstack/mooncrdt"
 
-version = "0.2.3"
+version = "0.3.0"
 
 readme = "README.md"
 
@@ -32,6 +32,14 @@ keywords = [
   "undo-manager",
   "rich-text",
   "yata",
+  "fugue",
+  "eg-walker",
+  "peritext",
+  "riblt",
+  "dot-context",
+  "delta-crdt",
+  "fractional-indexing",
+  "columnar",
   "json",
   "text",
   "automerge",
@@ -40,11 +48,12 @@ keywords = [
   "diamond-types",
 ]
 
-description = "Join-semilattice CRDTs (counters, registers, OR-Set, LWW-Map, cycle-free MovableTree, DocCrdt with compact sync, YATA text with marks and UndoManager, Awareness, Merkle digest sync)."
+description = "Join-semilattice CRDTs (counters, registers, OR-Set, RW-Set, LWW-Map, nested OR-Map, RGA, cycle-free MovableTree with fractional ordering, DocCrdt with MCS1 columnar snapshots, YATA/Fugue/EgWalker text with Peritext marks and UndoManager, Awareness, MerkleTree and RIBLT sync)."
 
 source = "src"
 
 import {
-  "moonbitstack/moonstl@0.7.2",
-  "moonbitstack/moonvar@0.5.0",
+  "moonbitstack/moonstl@0.8.0",
+  "moonbitstack/moonvar@0.6.0",
+  "moonbitstack/moonknob@0.5.0",
 }

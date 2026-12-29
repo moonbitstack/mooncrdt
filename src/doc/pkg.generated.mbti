@@ -3,22 +3,32 @@ package "moonbitstack/mooncrdt/doc"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
   "moonbitstack/mooncrdt/spec",
 }
 
 // Values
-pub fn decode_compact(BytesView) -> Array[DocOp] raise DocDecodeError
+pub fn decode_compact(BytesView, limits? : @spec.DecodeLimits) -> Array[DocOp] raise DocDecodeError
 
-pub fn decode_delta(BytesView) -> Array[DocOp] raise DocDecodeError
+pub fn decode_delta(BytesView, limits? : @spec.DecodeLimits) -> Array[DocOp] raise DocDecodeError
 
 pub fn encode_compact(Array[DocOp]) -> Bytes
 
 pub fn encode_delta(Array[DocOp]) -> Bytes
 
+pub fn inspect_header(BytesView) -> SnapshotHeader raise DocDecodeError
+
+pub fn load_snapshot(BytesView, limits? : @spec.DecodeLimits) -> Array[DocOp] raise DocDecodeError
+
+pub fn save_incremental(DocCrdt, @spec.VersionVector) -> Bytes
+
+pub fn save_snapshot(DocCrdt) -> Bytes
+
 // Errors
 #derive(Eq, @debug.Debug)
 pub suberror DocDecodeError {
   MalformedDelta(String)
+  LimitExceeded(String)
 }
 
 // Types and methods
@@ -32,9 +42,12 @@ pub struct DocCrdt {
 }
 pub fn DocCrdt::apply_delta(Self, Array[DocOp]) -> Unit
 pub fn DocCrdt::apply_delta_events(Self, Array[DocOp]) -> Array[DocEvent]
+pub fn DocCrdt::checkout(Self, @spec.VersionVector) -> Self
 pub fn DocCrdt::compact(Self, @spec.VersionVector) -> Int32
 pub fn DocCrdt::delete(Self, String, now_ms? : UInt64) -> Unit
 pub fn DocCrdt::delta_since(Self, @spec.VersionVector) -> Array[DocOp]
+pub fn DocCrdt::diff_patch(Self, @spec.VersionVector) -> DocPatch
+pub fn DocCrdt::from_json(Self, @json.Json, now_ms? : UInt64) -> Unit
 pub fn DocCrdt::get(Self, String) -> DocValue?
 pub fn DocCrdt::keys(Self) -> Array[String]
 pub fn DocCrdt::merge(Self, Self) -> Unit
@@ -42,6 +55,7 @@ pub fn DocCrdt::new(@spec.ReplicaId) -> Self
 pub fn DocCrdt::op_count(Self) -> Int32
 pub fn DocCrdt::put(Self, String, DocValue, now_ms? : UInt64) -> Unit
 pub fn DocCrdt::state_vector(Self) -> @spec.VersionVector
+pub fn DocCrdt::to_json(Self) -> @json.Json
 
 #derive(Eq, @debug.Debug)
 pub struct DocEvent {
@@ -60,11 +74,34 @@ pub struct DocOp {
 }
 
 #derive(Eq, @debug.Debug)
+pub struct DocPatch {
+  ops : Array[DocOp]
+  events : Array[DocEvent]
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) enum DocValue {
   Null
   Bool(Bool)
   Int(Int64)
+  Float(Double)
   Str(String)
+  Bytes(Bytes)
+  List(Array[DocValue])
+  Map(Array[(String, DocValue)])
+  Counter(Int64)
+  Text(String)
+}
+pub fn DocValue::from_json(@json.Json) -> Self
+pub fn DocValue::to_json(Self) -> @json.Json
+
+#derive(Eq, @debug.Debug)
+pub struct SnapshotHeader {
+  magic : String
+  version : Int32
+  op_count : Int32
+  key_count : Int32
+  rep_count : Int32
 }
 
 // Type aliases

@@ -8,8 +8,69 @@ import {
 // Values
 
 // Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror CrdtError {
+  Refused(String)
+  Exceeded(String)
+}
+pub fn CrdtError::error_class(Self) -> ErrorClass
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct CompactPolicy {
+  min_tombstones : Int32
+  max_ops : Int32
+}
+pub fn CompactPolicy::default() -> Self
+#callsite(autofill(loc))
+pub fn CompactPolicy::resolve(preset? : Self, config? : Self, min_tombstones? : Int32, max_ops? : Int32, loc~ : SourceLoc) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DecodeLimits {
+  max_bytes : Int32
+  max_ops : Int32
+  max_rle_run : Int32
+  max_depth : Int32
+}
+pub fn DecodeLimits::check_bytes(Self, Int32) -> Unit raise CrdtError
+pub fn DecodeLimits::check_depth(Self, Int32) -> Unit raise CrdtError
+pub fn DecodeLimits::check_rle_run(Self, Int32) -> Unit raise CrdtError
+pub fn DecodeLimits::consume_ops(Int32, Int32) -> Int32 raise CrdtError
+pub fn DecodeLimits::default() -> Self
+#callsite(autofill(loc))
+pub fn DecodeLimits::resolve(preset? : Self, config? : Self, max_bytes? : Int32, max_ops? : Int32, max_rle_run? : Int32, max_depth? : Int32, loc~ : SourceLoc) -> Self
+pub fn DecodeLimits::strict() -> Self
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub struct Dot {
+  replica : ReplicaId
+  seq : UInt64
+}
+pub fn Dot::new(ReplicaId, UInt64) -> Self
+
+#derive(Eq, @debug.Debug)
+pub struct DotContext {
+  cc : Map[String, UInt64]
+  cloud : Map[String, Array[UInt64]]
+}
+pub fn DotContext::add(Self, Dot) -> Unit
+pub fn DotContext::cloud_len(Self) -> Int32
+pub fn DotContext::compact(Self) -> Unit
+pub fn DotContext::copy(Self) -> Self
+pub fn DotContext::has(Self, Dot) -> Bool
+pub fn DotContext::max_seq(Self, ReplicaId) -> UInt64
+pub fn DotContext::merge(Self, Self) -> Self
+pub fn DotContext::new() -> Self
+pub fn DotContext::next_dot(Self, ReplicaId) -> Dot
+pub fn DotContext::to_vv(Self) -> VersionVector
+pub impl Crdt for DotContext
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) enum ErrorClass {
+  Permanent
+  ResourceExhausted
+}
+
 #derive(Compare, Eq, @debug.Debug)
 pub struct Hlc {
   wall_ms : UInt64
@@ -37,6 +98,15 @@ pub fn ReplicaId::as_str(Self) -> String
 pub fn ReplicaId::new(String) -> Self
 
 #derive(Eq, @debug.Debug)
+pub(all) struct SyncConfig {
+  fanout : Int32
+  riblt_batch : Int32
+}
+pub fn SyncConfig::default() -> Self
+#callsite(autofill(loc))
+pub fn SyncConfig::resolve(preset? : Self, config? : Self, fanout? : Int32, riblt_batch? : Int32, loc~ : SourceLoc) -> Self
+
+#derive(Eq, @debug.Debug)
 pub struct VersionVector {
   entries : Map[String, UInt64]
 }
@@ -53,4 +123,9 @@ pub fn VersionVector::to_entries(Self) -> Array[(String, UInt64)]
 // Traits
 pub(open) trait Crdt {
   fn merge(Self, Self) -> Self
+}
+
+pub(open) trait DeltaCrdt {
+  fn merge_delta(Self, Self) -> Self
+  fn reset_delta(Self) -> Unit
 }
