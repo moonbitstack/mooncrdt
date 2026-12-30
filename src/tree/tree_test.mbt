@@ -2,8 +2,8 @@
 test "movable_tree_create_move_and_trash_subtree" {
   let t = @tree.MovableTree::new(@spec.ReplicaId::new("a"))
   ignore(t.create("docs", meta="folder", now_ms=1UL))
-  ignore(t.create("notes", parent=Some("docs"), now_ms=2UL))
-  ignore(t.create("todo", parent=Some("notes"), now_ms=3UL))
+  ignore(t.create("notes", parent="docs", now_ms=2UL))
+  ignore(t.create("todo", parent="notes", now_ms=3UL))
   assert_true(t.is_alive("todo"))
   assert_true(t.is_ancestor("docs", "todo"))
   assert_eq(t.meta_of("docs"), Some("folder"))

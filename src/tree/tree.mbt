@@ -107,7 +107,7 @@ fn MovableTree::has_ts(self : MovableTree, ts : @spec.Hlc) -> Bool {
 pub fn MovableTree::create(
   self : MovableTree,
   node : String,
-  parent~ : String? = None,
+  parent? : String,
   meta~ : String = "",
   now_ms~ : UInt64 = 1UL,
 ) -> MoveOp {
