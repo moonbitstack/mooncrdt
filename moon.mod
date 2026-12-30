@@ -1,6 +1,6 @@
 name = "moonbitstack/mooncrdt"
 
-version = "0.3.0"
+version = "0.4.0"
 
 readme = "README.md"
 
@@ -53,7 +53,7 @@ description = "Join-semilattice CRDTs (counters, registers, OR-Set, RW-Set, LWW-
 source = "src"
 
 import {
-  "moonbitstack/moonstl@0.8.0",
+  "moonbitstack/moonstl@0.8.1",
   "moonbitstack/moonvar@0.6.0",
-  "moonbitstack/moonknob@0.5.0",
+  "moonbitstack/moonknob@0.5.1",
 }
